@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Training | Stratovia Nexus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h2 style="font-size:1.8rem;margin-bottom:40px;letter-spacing:-1px;color:white;">Stratovia <span
+                    style="color:var(--accent);">Nexus</span></h2>
+            <nav style="display:flex;flex-direction:column;gap:5px;">
+                {% if session.get('is_admin') %}
+                <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊
+                    Dashboard</a>
+                <a href="/upload" class="nav-item">📁 Upload Dataset</a>
+                <a href="/view_data" class="nav-item">👁️ View Dataset</a>
+                <a href="/train" class="nav-item active">⚙️ Model Selection</a>
+                <a href="/costs" class="nav-item">💰 Cost Matrix</a>
+                <a href="/user_management" class="nav-item">👥 User Management</a>
+                <a href="/sales_view" class="nav-item">📈 Sales View</a>
+                <a href="/performance" class="nav-item">📉 Performance</a>
+                {% else %}
+                <a href="/dashboard" class="nav-item">📊 Dashboard</a>
+                <a href="/worker_tasks" class="nav-item">📋 Tasks</a>
+                <a href="/costs" class="nav-item">💰 Cost Matrix</a>
+                <a href="/inventory" class="nav-item">📦 Inventory</a>
+                {% endif %}
+            </nav>
+            <a href="/logout"
+                style="background:#ef4444;color:white;font-weight:800;border-radius:12px;text-align:center;box-shadow:0 8px 15px rgba(239, 68, 68, 0.3); padding:15px; border:none; display:block; text-decoration:none;">
+                🔒 Logout Securely
+            </a>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom:40px;">
+                <h1 style="font-weight:800;font-size:2.2rem;letter-spacing:-1px;">Strategic Intelligence Engine</h1>
+                <p style="color:var(--text-dim);font-weight:500;">Configure and execute predictive model strategies</p>
+            </header>
+
+            <div style="display:grid;grid-template-columns:350px 1fr;gap:30px;align-items:start;">
+                <!-- Left Panel: Model Control -->
+                <div class="glass animate-fade" style="padding:30px;position:sticky;top:40px;">
+                    <h3 style="margin-bottom:20px;display:flex;align-items:center;gap:10px;">
+                        <span style="color:var(--primary);">🛡️</span> Engine Config
+                    </h3>
+
+                    <div class="form-group">
+                        <label>Predictive Model Selection</label>
+                        <select id="model-select" class="form-input" style="color:#000;">
+                            <option value="Random Forest" style="color:#000;">Random Forest</option>
+                            <option value="Decision Tree" style="color:#000;">Decision Tree</option>
+                            <option value="K-Means" style="color:#000;">K-Means (Clustering)</option>
+                        </select>
+                    </div>
+
+                    <button id="train-btn" class="btn btn-primary"
+                        style="width:100%;padding:15px;border-radius:15px;margin-bottom:20px;">
+                        🚀 Initialize Intelligence
+                    </button>
+
+                    <div id="status-container"
+                        style="display:none;padding:15px;background:#f8fafc;border:1px solid var(--glass-border);border-radius:12px;">
+                        <p id="status-text"
+                            style="font-size:0.85rem;font-weight:700;color:var(--primary);text-align:center;margin-bottom:10px;">
+                            Initializing...</p>
+                        <div style="height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden;">
+                            <div id="status-progress"
+                                style="width:0;height:100%;background:var(--primary);transition:0.3s;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Strategic Input -->
+                <div class="glass animate-fade" style="padding:40px;animation-delay:0.1s;min-height:600px;">
+                    <div id="input-overlay"
+                        style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:500px;text-align:center;">
+                        <div style="font-size:4rem;margin-bottom:20px;">🤖</div>
+                        <h2 style="font-weight:800;margin-bottom:10px;">Waiting for Engine...</h2>
+                        <p style="color:var(--text-dim);max-width:300px;">Please initialize the intelligence engine from
+                            the left panel to begin analysis.</p>
+                    </div>
+
+                    <div id="intelligence-form" style="display:none;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;">
+                            <h3 style="font-weight:800;">Target Analysis Data</h3>
+                            <span class="badge badge-success">Engine Active</span>
+                        </div>
+
+                        <form id="strat-form">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:25px;">
+                                <div class="form-group">
+                                    <label>Target Product Name</label>
+                                    <select id="Product_Name" class="form-input" required>
+                                        <option value="">Select a product...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Discount</label>
+                                    <select id="discount-select" class="form-input">
+                                        <option value="No">No</option>
+                                        <option value="Yes">Yes</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Festival Season</label>
+                                    <select id="festival-select" class="form-input">
+                                        <option value="No">No</option>
+                                        <option value="Yes">Yes</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Season</label>
+                                    <select id="season-select" class="form-input">
+                                        <option value="Summer">Summer</option>
+                                        <option value="Winter">Winter</option>
+                                        <option value="Rainy">Rainy</option>
+                                        <option value="NA">NA</option>
+                                    </select>
+
+                                </div>
+                            </div>
+
+                            <div id="stock-display"
+                                style="display:none;margin-bottom:25px;padding:25px;background:#f8fafc;border-radius:20px;border:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;text-align:center;">
+                                <div class="glass" style="padding:15px; background:white;">
+                                    <p
+                                        style="font-size:0.75rem;color:var(--text-dim);font-weight:700;text-transform:uppercase;margin-bottom:5px;">
+                                        📥 Received Stock</p>
+                                    <h3 id="disp-received"
+                                        style="font-weight:800;color:var(--text-main);font-size:1.5rem;">0</h3>
+                                </div>
+                                <div class="glass" style="padding:15px; background:white;">
+                                    <p
+                                        style="font-size:0.75rem;color:var(--text-dim);font-weight:700;text-transform:uppercase;margin-bottom:5px;">
+                                        📦 Remaining Stock</p>
+                                    <h3 id="disp-remaining"
+                                        style="font-weight:800;color:var(--primary);font-size:1.5rem;">0</h3>
+                                </div>
+                            </div>
+
+
+
+                            <button type="submit" class="btn btn-primary"
+                                style="width:100%;padding:18px;font-size:1rem;box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2);">
+                                Generate Business Strategy
+                            </button>
+                        </form>
+
+                        <div id="results-panel"
+                            style="display:none;margin-top:40px;padding-top:30px;border-top:2px dashed #e2e8f0;">
+
+                            <div id="reason-panel"
+                                style="padding:20px;background:#fee2e2;border-radius:15px;margin-bottom:25px;border-left:5px solid var(--danger);">
+                                <h4 style="font-weight:800;color:#991b1b;margin-bottom:8px;">Performance Diagnosis</h4>
+                                <p id="res-reason" style="font-size:0.95rem;color:#7f1d1d;font-weight:500;">Reasoning...
+                                </p>
+                            </div>
+
+                            <h4 style="margin-bottom:20px;font-weight:800;color:var(--primary);">AI Strategic
+                                Recommendations</h4>
+                            <div id="strategy-list" style="display:grid;gap:15px;"></div>
+
+                            <div style="margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+                                <div class="glass" style="padding:20px;background:#f8fafc;">
+                                    <p style="font-size:0.8rem;color:var(--text-dim);font-weight:600;">Status</p>
+                                    <p id="res-status" style="font-weight:800;font-size:1.1rem;">Optimized</p>
+                                </div>
+                                <div class="glass" style="padding:20px;background:#f8fafc;">
+                                    <p style="font-size:0.8rem;color:var(--text-dim);font-weight:600;">Selected Model
+                                        Accuracy</p>
+                                    <p id="res-growth" style="font-weight:800;font-size:1.1rem;color:var(--success);">
+                                        98.4%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const trainBtn = document.getElementById('train-btn');
+        const statusContainer = document.getElementById('status-container');
+        const statusText = document.getElementById('status-text');
+        const statusProgress = document.getElementById('status-progress');
+        const overlay = document.getElementById('input-overlay');
+        const formPanel = document.getElementById('intelligence-form');
+
+        trainBtn.onclick = () => {
+            trainBtn.disabled = true;
+            statusContainer.style.display = 'block';
+            let prog = 0;
+            const steps = ['Loading dataset...', 'Processing features...', 'Tuning models...', 'Finalizing weights...'];
+
+            const timer = setInterval(() => {
+                prog += 5;
+                statusProgress.style.width = prog + '%';
+                statusText.innerText = steps[Math.floor(prog / 30)] || 'Engine Ready';
+
+                if (prog >= 100) {
+                    clearInterval(timer);
+                    overlay.style.display = 'none';
+                    formPanel.style.display = 'block';
+
+                    const selModel = document.getElementById('model-select').value;
+                    fetch('/api/model_accuracy?model=' + encodeURIComponent(selModel))
+                        .then(res => res.json())
+                        .then(data => {
+                            statusText.innerText = `System Active - ${selModel} Accuracy: ${data.accuracy}%`;
+                            statusText.style.color = 'var(--success)';
+                        });
+
+                    loadProducts();
+                }
+            }, 100);
+        }
+
+        let productRegistry = {};
+
+        async function loadProducts() {
+            try {
+                const res = await fetch('/api/inventory');
+                const data = await res.json();
+                const select = document.getElementById('Product_Name');
+                select.innerHTML = '<option value="">Select a product...</option>';
+                data.forEach(p => {
+                    productRegistry[p.name] = p;
+                    const opt = document.createElement('option');
+                    opt.value = p.name;
+                    opt.innerText = p.name + ` (${p.status})`;
+                    opt.style.color = '#000000';
+                    opt.style.fontWeight = '500';
+                    select.appendChild(opt);
+                });
+            } catch (e) { }
+        }
+
+        document.getElementById('Product_Name').onchange = (e) => {
+            const prod = productRegistry[e.target.value];
+            if (prod) {
+                document.getElementById('stock-display').style.display = 'grid';
+                document.getElementById('disp-received').innerText = prod.received;
+                document.getElementById('disp-remaining').innerText = prod.remaining;
+            } else {
+                document.getElementById('stock-display').style.display = 'none';
+            }
+        }
+
+        document.getElementById('strat-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const product = document.getElementById('Product_Name').value;
+            const model = document.getElementById('model-select').value;
+            const fest = document.getElementById('festival-select').value;
+            const disc = document.getElementById('discount-select').value;
+            const seas = document.getElementById('season-select').value;
+
+            try {
+                const res = await fetch('/api/strategies', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ Product_Name: product, Model: model, Festival_Season: fest, Discount: disc, Season: seas })
+                });
+
+                if (!res.ok) throw new Error("Server error: " + res.status);
+
+                const data = await res.json();
+
+                // Populate stock data
+                document.getElementById('stock-display').style.display = 'grid';
+                document.getElementById('disp-received').innerText = data.received;
+                document.getElementById('disp-remaining').innerText = data.remaining;
+
+
+
+                // Populate reason
+                document.getElementById('res-reason').innerText = data.reason || 'Sufficient sales momentum verified.';
+                if (data.status === 'Fast Selling') {
+                    document.getElementById('reason-panel').style.background = '#dcfce7';
+                    document.getElementById('reason-panel').style.borderLeftColor = 'var(--success)';
+                    document.getElementById('reason-panel').querySelector('h4').style.color = '#166534';
+                    document.getElementById('res-reason').style.color = '#14532d';
+                } else {
+                    document.getElementById('reason-panel').style.background = '#fee2e2';
+                    document.getElementById('reason-panel').style.borderLeftColor = 'var(--danger)';
+                    document.getElementById('reason-panel').querySelector('h4').style.color = '#991b1b';
+                    document.getElementById('res-reason').style.color = '#7f1d1d';
+                }
+
+                // Populate strategies
+                const list = document.getElementById('strategy-list');
+                list.innerHTML = '';
+                data.strategies.forEach(s => {
+                    const item = document.createElement('div');
+                    item.className = 'glass';
+                    item.style.padding = '15px 20px';
+                    item.style.fontSize = '0.95rem';
+                    item.style.fontWeight = '500';
+                    item.style.borderLeft = '4px solid var(--primary)';
+                    item.innerText = s;
+                    list.appendChild(item);
+                });
+
+                document.getElementById('res-status').innerText = data.status || 'Optimized';
+                document.getElementById('res-growth').innerText = data.accuracy + '%';
+                document.getElementById('results-panel').style.display = 'block';
+            } catch (e) {
+                console.error("Strategy generation failed", e);
+                alert("Failed to generate strategies: " + e.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

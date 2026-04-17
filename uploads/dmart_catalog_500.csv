@@ -1,0 +1,501 @@
+Product_Name,Category,Cost_Price,Price,Current_Stock_Level,Quantity_Sold,Ad_Spend,Customer_Rating,Days_Active,Festival_Season,Status
+Bajaj Dx 2 Dry Iron - Store 45,Home & Apparel,683.23,805.22,1655,940,1396.21,4.1,221,No,Low Selling
+Kissan Mixed Fruit Jam 500g - Store 22,Packaged Food,492.87,596.71,904,529,1675.75,3.6,296,No,Low Selling
+Himalaya Neem Face Wash 100ml - Store 43,Personal Care,503.17,604.12,1379,970,1221.36,4.2,176,No,Low Selling
+Saffola Gold Oil 5L - Store 19,Groceries & Staples,101.62,115.72,3677,2510,561.13,4.8,362,Yes,Low Selling
+Comfort Fabric Conditioner 860ml - Store 8,Home & Cleaning,109.87,139.73,3001,2476,746.0,4.6,156,Yes,Fast Selling
+Bajaj Dx 2 Dry Iron - Store 8,Home & Apparel,610.39,754.07,1487,1052,1157.91,3.8,75,No,Low Selling
+Lizol Floor Cleaner Citrus 1L - Store 42,Home & Cleaning,562.63,713.18,4788,4268,1587.24,4.9,74,No,Fast Selling
+Colin Glass Cleaner 500ml - Store 26,Home & Cleaning,228.47,290.56,2861,2161,1389.92,4.4,30,Yes,Fast Selling
+Colgate Strong Teeth 200g - Store 48,Personal Care,947.27,1183.78,2779,1356,1475.44,3.5,197,No,Low Selling
+Colgate Strong Teeth 200g - Store 26,Personal Care,785.67,933.25,2206,1202,1218.92,3.9,137,Yes,Low Selling
+Maggi 2-Minute Noodles 140g - Store 23,Packaged Food,131.2,160.34,4323,3160,1423.61,3.9,48,No,Low Selling
+Crystal Bed Sheet Double Size - Store 43,Home & Apparel,932.31,1055.44,4931,2142,993.53,3.6,361,No,Low Selling
+Prestige Pressure Cooker 3L - Store 13,Home & Apparel,974.76,1203.56,2868,2341,1205.27,4.8,101,No,Fast Selling
+Maggi 2-Minute Noodles 140g - Store 28,Packaged Food,996.01,1131.32,4053,2884,1616.42,4.2,138,No,Low Selling
+Gemini Sunflower Oil 1L - Store 9,Groceries & Staples,74.75,92.6,3286,2580,1807.75,4.8,297,No,Fast Selling
+Ariel Matic Front Load 2kg - Store 20,Home & Cleaning,742.29,850.6,3380,2559,1150.48,4.0,269,Yes,Fast Selling
+India Gate Basmati Rice 1kg - Store 19,Groceries & Staples,555.0,623.55,2673,1402,565.49,3.7,330,No,Low Selling
+Maggi 2-Minute Noodles 140g - Store 48,Packaged Food,711.71,806.41,4716,2848,742.51,4.2,119,No,Low Selling
+Nescafe Classic Coffee 50g - Store 39,Packaged Food,969.28,1066.59,2699,1253,531.29,3.7,132,No,Low Selling
+Cello Plastic Container Set - Store 12,Home & Apparel,694.27,863.5,4133,2621,1479.89,4.2,279,No,Low Selling
+India Gate Basmati Rice 1kg - Store 15,Groceries & Staples,840.22,1047.32,336,223,998.47,4.8,37,Yes,Low Selling
+Comfort Fabric Conditioner 860ml - Store 31,Home & Cleaning,869.53,1046.03,1404,849,1313.72,4.2,182,No,Low Selling
+Real Fruit Juice 1L - Store 14,Packaged Food,841.71,953.05,3530,2771,1239.92,4.4,203,No,Fast Selling
+Nivea Soft Moisturizer 200ml - Store 11,Personal Care,437.57,488.64,1401,961,622.29,3.7,187,No,Low Selling
+Ariel Matic Front Load 2kg - Store 26,Home & Cleaning,238.12,262.84,2641,1264,1104.89,3.6,244,No,Low Selling
+Parle-G Biscuits 800g - Store 42,Packaged Food,408.72,463.14,2151,1162,830.84,3.7,206,No,Low Selling
+Haldirams Bhujia Sev 400g - Store 27,Packaged Food,894.06,1142.76,541,430,1127.6,4.3,204,No,Fast Selling
+Amul Butter 500g - Store 11,Packaged Food,163.67,187.94,2176,973,805.37,3.6,175,Yes,Low Selling
+Parachute Coconut Oil 500ml - Store 38,Personal Care,523.06,612.43,3280,1659,1760.68,4.0,353,Yes,Low Selling
+Himalaya Neem Face Wash 100ml - Store 34,Personal Care,248.56,278.65,2757,1557,761.29,4.3,190,Yes,Low Selling
+Gemini Sunflower Oil 1L - Store 43,Groceries & Staples,589.68,674.87,3898,2520,1941.17,4.0,156,No,Low Selling
+Milton Thermosteel Flask 1L - Store 19,Home & Apparel,865.88,1042.39,904,436,1123.86,3.7,111,No,Low Selling
+Everest Garam Masala 100g - Store 6,Groceries & Staples,882.75,1078.32,174,127,1769.37,3.9,176,No,Low Selling
+Comfort Fabric Conditioner 860ml - Store 46,Home & Cleaning,251.95,289.51,2275,1651,1443.15,4.8,268,Yes,Low Selling
+Dove Cream Bath Soap 100g - Store 38,Personal Care,909.54,1011.0,4024,2746,1603.03,4.4,113,No,Low Selling
+Bajaj Dx 2 Dry Iron - Store 49,Home & Apparel,600.05,706.98,2189,1261,1651.59,4.2,142,No,Low Selling
+Vim Dishwash Gel 500ml - Store 42,Home & Cleaning,363.21,416.54,140,74,1257.27,3.5,254,No,Low Selling
+Tata Salt 1kg - Store 28,Groceries & Staples,714.02,816.78,2181,1777,1314.95,4.9,361,No,Fast Selling
+Parle-G Biscuits 800g - Store 1,Packaged Food,492.03,635.69,4783,3632,1270.99,4.4,272,No,Fast Selling
+Pears Pure & Gentle Soap 125g - Store 35,Personal Care,390.43,477.6,1722,1160,1382.09,3.9,172,No,Low Selling
+Dove Cream Bath Soap 100g - Store 40,Personal Care,710.98,861.26,441,332,544.09,4.7,70,Yes,Fast Selling
+Lays Classic Salted 52g - Store 8,Packaged Food,263.75,312.06,4152,2968,1093.27,3.9,287,No,Low Selling
+India Gate Basmati Rice 1kg - Store 47,Groceries & Staples,343.65,407.5,2174,1656,1409.28,4.3,314,Yes,Fast Selling
+Harpic Toilet Cleaner 500ml - Store 7,Home & Cleaning,445.76,538.56,745,567,1396.59,4.4,134,Yes,Fast Selling
+Amul Butter 500g - Store 11,Packaged Food,268.61,332.88,4926,2319,1689.43,3.8,231,Yes,Low Selling
+Everest Garam Masala 100g - Store 39,Groceries & Staples,417.1,517.38,4363,2575,1482.51,4.9,336,No,Low Selling
+Saffola Gold Oil 5L - Store 4,Groceries & Staples,580.04,657.96,709,430,1988.2,4.5,360,No,Low Selling
+JoyFit Men T-Shirt XL - Store 25,Home & Apparel,746.15,895.4,554,396,925.78,4.3,295,No,Low Selling
+Pears Pure & Gentle Soap 125g - Store 12,Personal Care,771.85,912.63,3053,1726,1038.73,3.8,239,Yes,Low Selling
+Surf Excel Easy Wash 1.5kg - Store 26,Home & Cleaning,826.33,1052.83,1808,964,1075.77,3.6,80,No,Low Selling
+Crystal Bed Sheet Double Size - Store 38,Home & Apparel,749.33,918.89,3572,2534,1198.72,3.9,147,No,Low Selling
+Prestige Pressure Cooker 3L - Store 46,Home & Apparel,687.42,829.37,3069,2579,1754.0,4.6,230,No,Fast Selling
+Tata Salt 1kg - Store 12,Groceries & Staples,252.76,283.87,3128,2240,853.69,3.9,68,No,Low Selling
+India Gate Basmati Rice 1kg - Store 43,Groceries & Staples,412.22,503.37,4897,2989,1664.0,4.3,57,No,Low Selling
+Toor Dal Premium 1kg - Store 37,Groceries & Staples,488.16,548.42,2781,2107,1107.97,4.5,288,No,Fast Selling
+Tata Salt 1kg - Store 46,Groceries & Staples,101.23,118.18,3729,1918,1402.78,3.7,113,No,Low Selling
+Kissan Mixed Fruit Jam 500g - Store 24,Packaged Food,537.8,606.94,4325,2595,1448.81,4.5,184,No,Low Selling
+Vim Dishwash Gel 500ml - Store 16,Home & Cleaning,447.61,554.33,3167,1515,1059.27,3.6,146,No,Low Selling
+Lays Classic Salted 52g - Store 13,Packaged Food,806.07,919.93,1486,1048,1268.92,4.9,31,No,Low Selling
+Premia Cotton Bath Towel - Store 25,Home & Apparel,978.34,1152.85,3876,2443,1119.55,4.2,122,No,Low Selling
+Sunsilk Black Shine Shampoo 340ml - Store 4,Personal Care,564.88,722.56,2966,1955,603.7,3.7,195,Yes,Low Selling
+Crystal Bed Sheet Double Size - Store 11,Home & Apparel,336.23,383.59,4888,2510,1155.75,4.0,325,Yes,Low Selling
+Pears Pure & Gentle Soap 125g - Store 32,Personal Care,62.53,75.13,3463,2434,646.09,4.1,287,Yes,Low Selling
+Brooke Bond Red Label Tea 500g - Store 49,Packaged Food,926.15,1096.43,4989,3607,1107.53,4.6,110,No,Low Selling
+Himalaya Neem Face Wash 100ml - Store 7,Personal Care,920.73,1016.14,4224,2664,1389.38,4.5,297,No,Low Selling
+Saffola Gold Oil 5L - Store 46,Groceries & Staples,267.93,337.2,248,168,1369.12,4.4,264,Yes,Low Selling
+Pears Pure & Gentle Soap 125g - Store 11,Personal Care,701.5,781.34,3950,2004,1493.93,3.6,350,No,Low Selling
+Colin Glass Cleaner 500ml - Store 28,Home & Cleaning,93.93,112.23,2158,1291,642.89,3.7,340,No,Low Selling
+Prestige Pressure Cooker 3L - Store 41,Home & Apparel,182.89,221.69,1236,669,1478.18,3.6,330,Yes,Low Selling
+Comfort Fabric Conditioner 860ml - Store 23,Home & Cleaning,232.47,284.94,286,161,968.22,4.3,242,No,Low Selling
+Parachute Coconut Oil 500ml - Store 45,Personal Care,308.6,381.96,2954,1779,1098.57,4.7,91,No,Low Selling
+Vim Dishwash Gel 500ml - Store 23,Home & Cleaning,995.91,1145.95,1350,876,1786.98,4.1,78,Yes,Low Selling
+Maggi 2-Minute Noodles 140g - Store 28,Packaged Food,702.99,774.69,1433,971,513.55,3.7,156,No,Low Selling
+Lays Classic Salted 52g - Store 43,Packaged Food,396.52,493.54,4293,2659,1382.62,4.3,252,No,Low Selling
+Parle-G Biscuits 800g - Store 47,Packaged Food,742.36,896.13,4250,3349,1398.07,4.6,308,No,Fast Selling
+Kissan Mixed Fruit Jam 500g - Store 26,Packaged Food,916.95,1161.98,2811,2101,1094.99,4.5,323,No,Low Selling
+Himalaya Neem Face Wash 100ml - Store 25,Personal Care,959.53,1213.11,4953,4311,855.54,4.7,313,No,Fast Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 29,Groceries & Staples,76.71,97.32,4601,3184,852.01,3.9,306,Yes,Low Selling
+Parle-G Biscuits 800g - Store 19,Packaged Food,406.63,486.74,1885,1143,1825.56,3.8,136,Yes,Low Selling
+Everest Garam Masala 100g - Store 33,Groceries & Staples,124.62,145.4,850,663,1163.04,4.7,175,No,Fast Selling
+Dove Cream Bath Soap 100g - Store 36,Personal Care,348.95,439.09,1862,1498,996.33,4.4,128,Yes,Fast Selling
+Maggi 2-Minute Noodles 140g - Store 14,Packaged Food,186.29,221.73,4020,2319,1173.17,3.9,102,Yes,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 14,Groceries & Staples,653.91,743.29,4560,2931,1504.09,4.5,151,No,Low Selling
+Saffola Gold Oil 5L - Store 35,Groceries & Staples,400.5,509.03,581,322,718.63,4.6,59,No,Low Selling
+Maggi 2-Minute Noodles 140g - Store 30,Packaged Food,244.81,312.5,253,197,1174.15,4.4,217,No,Fast Selling
+Colgate Strong Teeth 200g - Store 28,Personal Care,280.62,334.85,1624,1286,1381.83,4.5,317,No,Fast Selling
+Surf Excel Easy Wash 1.5kg - Store 17,Home & Cleaning,373.14,416.1,2220,1130,1922.88,4.0,224,Yes,Low Selling
+Saffola Gold Oil 5L - Store 3,Groceries & Staples,274.75,323.54,2443,1684,878.79,4.3,185,No,Low Selling
+JoyFit Men T-Shirt XL - Store 16,Home & Apparel,464.18,585.2,1340,858,1038.88,4.2,201,Yes,Low Selling
+JoyFit Men T-Shirt XL - Store 46,Home & Apparel,51.67,66.16,160,96,1069.04,4.7,364,No,Low Selling
+Real Fruit Juice 1L - Store 30,Packaged Food,294.17,335.56,1038,920,1408.31,4.7,70,No,Fast Selling
+Madhur Sugar 1kg - Store 29,Groceries & Staples,422.98,470.94,1739,1103,1035.1,4.7,92,No,Low Selling
+Bajaj Dx 2 Dry Iron - Store 45,Home & Apparel,610.73,778.97,4220,1841,1300.27,3.5,52,No,Low Selling
+Amul Butter 500g - Store 15,Packaged Food,285.54,336.33,4326,3146,1672.69,4.5,104,No,Low Selling
+Everest Garam Masala 100g - Store 46,Groceries & Staples,150.52,181.88,3669,2898,1558.08,4.6,77,No,Fast Selling
+Dove Cream Bath Soap 100g - Store 25,Personal Care,94.68,122.48,1352,727,1169.55,4.4,189,No,Low Selling
+Saffola Gold Oil 5L - Store 38,Groceries & Staples,941.72,1048.43,4303,3287,1796.32,4.6,342,No,Fast Selling
+Nivea Soft Moisturizer 200ml - Store 42,Personal Care,428.31,526.68,271,200,1337.21,4.7,147,Yes,Low Selling
+Premia Cotton Bath Towel - Store 47,Home & Apparel,589.54,657.23,1558,832,1309.86,4.2,129,No,Low Selling
+Real Fruit Juice 1L - Store 38,Packaged Food,920.79,1082.01,3649,2024,551.28,4.2,196,No,Low Selling
+Colin Glass Cleaner 500ml - Store 23,Home & Cleaning,101.09,127.45,4297,2539,1980.04,3.7,319,Yes,Low Selling
+Maggi 2-Minute Noodles 140g - Store 25,Packaged Food,879.13,1043.26,2422,1363,684.46,4.0,185,No,Low Selling
+Milton Thermosteel Flask 1L - Store 42,Home & Apparel,560.56,728.41,1736,1418,846.7,4.4,36,No,Fast Selling
+JoyFit Men T-Shirt XL - Store 7,Home & Apparel,181.54,219.99,3215,2622,577.55,4.6,225,No,Fast Selling
+Prestige Pressure Cooker 3L - Store 22,Home & Apparel,423.03,492.51,4190,3006,1460.0,3.8,85,No,Low Selling
+Ariel Matic Front Load 2kg - Store 17,Home & Cleaning,782.05,894.68,3104,1586,837.05,3.7,350,No,Low Selling
+Haldirams Bhujia Sev 400g - Store 18,Packaged Food,490.76,574.24,429,354,770.02,4.4,222,No,Fast Selling
+JoyFit Men T-Shirt XL - Store 49,Home & Apparel,985.58,1157.57,3740,1965,632.83,3.5,76,No,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 41,Groceries & Staples,389.2,433.47,3994,2132,654.96,3.7,177,Yes,Low Selling
+JoyFit Men T-Shirt XL - Store 10,Home & Apparel,754.59,885.82,4207,1818,1377.01,3.5,304,No,Low Selling
+Milton Thermosteel Flask 1L - Store 10,Home & Apparel,405.13,483.26,1441,659,1532.31,3.7,186,No,Low Selling
+Pears Pure & Gentle Soap 125g - Store 7,Personal Care,832.58,1036.19,3763,2408,1096.07,3.8,231,Yes,Low Selling
+Gemini Sunflower Oil 1L - Store 48,Groceries & Staples,577.7,711.35,315,191,1219.85,4.0,155,No,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 38,Groceries & Staples,82.24,102.12,438,243,1528.95,4.1,334,No,Low Selling
+Madhur Sugar 1kg - Store 27,Groceries & Staples,56.09,61.79,4162,3188,526.07,4.7,323,Yes,Fast Selling
+Lays Classic Salted 52g - Store 33,Packaged Food,151.18,172.88,2808,1623,984.7,4.2,93,No,Low Selling
+Pears Pure & Gentle Soap 125g - Store 1,Personal Care,33.4,41.16,3252,2347,1959.65,4.5,354,No,Low Selling
+Bajaj Dx 2 Dry Iron - Store 44,Home & Apparel,93.85,112.32,1850,966,1370.17,3.6,205,No,Low Selling
+Haldirams Bhujia Sev 400g - Store 34,Packaged Food,697.88,768.41,2521,1701,881.34,3.8,145,Yes,Low Selling
+Dove Cream Bath Soap 100g - Store 4,Personal Care,543.66,685.5,809,646,1282.6,4.5,233,Yes,Fast Selling
+Himalaya Neem Face Wash 100ml - Store 17,Personal Care,754.91,947.08,3826,2113,1013.98,3.6,350,No,Low Selling
+Himalaya Neem Face Wash 100ml - Store 4,Personal Care,914.9,1106.74,3742,2271,1298.37,4.2,60,No,Low Selling
+Lays Classic Salted 52g - Store 43,Packaged Food,593.45,660.68,4093,2558,688.61,4.3,142,Yes,Low Selling
+Gillette Mach3 Razor - Store 26,Personal Care,731.6,916.92,588,446,699.07,4.3,354,No,Fast Selling
+Cadbury Dairy Milk Silk 60g - Store 4,Packaged Food,761.94,927.08,146,73,715.31,3.5,96,Yes,Low Selling
+Bajaj Dx 2 Dry Iron - Store 1,Home & Apparel,390.29,490.36,3459,1862,1909.73,4.0,104,No,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 7,Packaged Food,256.26,320.41,4973,2755,1599.35,4.4,74,No,Low Selling
+Tata Salt 1kg - Store 30,Groceries & Staples,220.94,278.52,4906,2771,743.57,3.7,289,No,Low Selling
+Nescafe Classic Coffee 50g - Store 9,Packaged Food,266.41,320.65,500,345,782.52,4.5,183,Yes,Low Selling
+Milton Thermosteel Flask 1L - Store 35,Home & Apparel,289.24,326.28,4090,3291,1596.24,4.5,184,No,Fast Selling
+Colin Glass Cleaner 500ml - Store 8,Home & Cleaning,223.08,275.33,3257,2162,734.25,4.9,263,Yes,Low Selling
+Bajaj Dx 2 Dry Iron - Store 24,Home & Apparel,880.66,1078.01,4445,2477,851.84,3.8,80,No,Low Selling
+Himalaya Neem Face Wash 100ml - Store 19,Personal Care,761.86,951.14,490,406,1945.02,4.7,335,No,Fast Selling
+Kissan Mixed Fruit Jam 500g - Store 36,Packaged Food,65.96,74.8,3953,2949,882.96,4.2,291,Yes,Low Selling
+Crystal Bed Sheet Double Size - Store 43,Home & Apparel,283.3,322.68,4530,2662,1492.45,4.0,344,No,Low Selling
+Gillette Mach3 Razor - Store 27,Personal Care,41.74,53.35,728,409,1967.95,3.7,154,No,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 32,Packaged Food,508.2,635.25,4332,2753,1061.45,4.5,274,No,Low Selling
+Everest Garam Masala 100g - Store 14,Groceries & Staples,486.69,623.76,3030,2133,526.27,3.8,59,No,Low Selling
+Ariel Matic Front Load 2kg - Store 18,Home & Cleaning,834.74,1044.88,1621,831,866.22,4.0,151,Yes,Low Selling
+Amul Butter 500g - Store 28,Packaged Food,321.62,392.19,926,617,1746.32,3.6,154,No,Low Selling
+India Gate Basmati Rice 1kg - Store 29,Groceries & Staples,820.06,1009.35,4922,3800,1796.91,4.6,66,No,Fast Selling
+Toor Dal Premium 1kg - Store 16,Groceries & Staples,968.61,1237.71,1600,1157,1652.78,4.6,199,No,Low Selling
+Amul Butter 500g - Store 35,Packaged Food,106.64,129.65,3394,1867,669.66,4.5,153,No,Low Selling
+Amul Butter 500g - Store 47,Packaged Food,795.98,976.25,2519,1505,1693.27,3.9,64,No,Low Selling
+Harpic Toilet Cleaner 500ml - Store 31,Home & Cleaning,598.16,676.7,1034,568,1878.02,3.7,116,No,Low Selling
+Nescafe Classic Coffee 50g - Store 4,Packaged Food,490.45,585.98,3142,1814,1400.91,4.4,163,No,Low Selling
+Colgate Strong Teeth 200g - Store 37,Personal Care,432.13,537.26,4597,3204,1911.31,4.2,225,No,Low Selling
+Amul Butter 500g - Store 17,Packaged Food,788.97,910.62,1566,1089,1740.26,3.7,303,No,Low Selling
+Parle-G Biscuits 800g - Store 39,Packaged Food,646.57,737.38,3661,2625,1500.46,4.5,230,No,Low Selling
+Bajaj Dx 2 Dry Iron - Store 48,Home & Apparel,808.94,940.61,714,594,1365.78,4.9,314,No,Fast Selling
+Real Fruit Juice 1L - Store 46,Packaged Food,905.09,1039.31,1282,719,1022.86,4.5,106,No,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 26,Groceries & Staples,624.92,714.27,3323,2231,738.93,4.5,88,No,Low Selling
+Haldirams Bhujia Sev 400g - Store 48,Packaged Food,980.85,1162.28,2767,1701,1407.43,4.8,155,Yes,Low Selling
+Gillette Mach3 Razor - Store 39,Personal Care,615.93,789.36,230,142,977.17,3.8,138,Yes,Low Selling
+Gemini Sunflower Oil 1L - Store 41,Groceries & Staples,643.91,773.6,3083,2461,1799.66,4.3,253,No,Fast Selling
+Bajaj Dx 2 Dry Iron - Store 4,Home & Apparel,563.72,641.28,4378,3568,1990.01,4.9,307,Yes,Fast Selling
+Toor Dal Premium 1kg - Store 30,Groceries & Staples,109.18,121.78,4559,2114,1628.64,3.7,97,No,Low Selling
+Saffola Gold Oil 5L - Store 30,Groceries & Staples,731.87,906.96,138,89,635.72,4.5,98,Yes,Low Selling
+Haldirams Bhujia Sev 400g - Store 22,Packaged Food,556.5,654.76,4059,2767,933.03,4.3,194,Yes,Low Selling
+Dove Cream Bath Soap 100g - Store 11,Personal Care,461.89,584.0,3687,2349,663.66,4.3,334,Yes,Low Selling
+Milton Thermosteel Flask 1L - Store 2,Home & Apparel,912.26,1123.82,1020,818,1475.77,4.5,191,Yes,Fast Selling
+Real Fruit Juice 1L - Store 44,Packaged Food,312.0,392.89,2869,2437,1647.79,4.8,338,No,Fast Selling
+Maggi 2-Minute Noodles 140g - Store 12,Packaged Food,533.13,615.44,4211,3154,1888.51,4.6,71,No,Low Selling
+Himalaya Neem Face Wash 100ml - Store 30,Personal Care,703.69,871.5,592,311,1157.26,3.6,138,No,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 36,Packaged Food,800.54,922.87,1231,797,1852.06,4.7,80,No,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 18,Packaged Food,470.16,605.48,3621,1753,1816.84,3.8,279,No,Low Selling
+Maggi 2-Minute Noodles 140g - Store 26,Packaged Food,845.25,1037.35,410,237,975.79,4.0,50,No,Low Selling
+Nivea Soft Moisturizer 200ml - Store 7,Personal Care,773.54,901.1,838,511,1803.35,4.1,329,No,Low Selling
+Bajaj Dx 2 Dry Iron - Store 1,Home & Apparel,84.91,97.98,3341,2347,1063.51,4.2,168,No,Low Selling
+India Gate Basmati Rice 1kg - Store 26,Groceries & Staples,64.94,73.91,645,439,945.3,4.1,353,No,Low Selling
+Gemini Sunflower Oil 1L - Store 23,Groceries & Staples,628.39,778.53,2561,1535,1473.61,4.8,121,No,Low Selling
+Milton Thermosteel Flask 1L - Store 26,Home & Apparel,360.47,412.29,4446,2954,992.57,4.5,309,No,Low Selling
+Surf Excel Easy Wash 1.5kg - Store 45,Home & Cleaning,224.95,274.23,4954,2893,1445.31,4.4,154,No,Low Selling
+India Gate Basmati Rice 1kg - Store 6,Groceries & Staples,588.06,677.99,1904,897,1414.75,3.6,140,No,Low Selling
+India Gate Basmati Rice 1kg - Store 6,Groceries & Staples,354.73,437.17,3312,2828,1345.16,4.8,168,No,Fast Selling
+Amul Butter 500g - Store 44,Packaged Food,546.52,690.25,3910,2307,1070.63,4.8,302,No,Low Selling
+Colin Glass Cleaner 500ml - Store 8,Home & Cleaning,470.92,591.29,913,627,1322.75,4.6,128,No,Low Selling
+Milton Thermosteel Flask 1L - Store 24,Home & Apparel,593.07,742.62,4224,1948,1394.73,3.5,281,No,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 22,Packaged Food,412.29,469.0,2132,1393,1318.53,3.6,133,Yes,Low Selling
+Real Fruit Juice 1L - Store 19,Packaged Food,703.71,786.52,4672,2822,1166.63,3.8,243,No,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 37,Groceries & Staples,196.47,243.58,4513,2274,522.0,3.7,278,Yes,Low Selling
+Lizol Floor Cleaner Citrus 1L - Store 18,Home & Cleaning,702.57,824.58,344,218,1380.59,4.1,181,No,Low Selling
+India Gate Basmati Rice 1kg - Store 31,Groceries & Staples,423.43,502.39,4943,4062,752.67,4.8,279,No,Fast Selling
+Lays Classic Salted 52g - Store 37,Packaged Food,876.83,969.98,4892,3843,1463.86,4.2,304,Yes,Fast Selling
+Cadbury Dairy Milk Silk 60g - Store 30,Packaged Food,524.93,604.67,371,175,1639.02,3.5,194,Yes,Low Selling
+Toor Dal Premium 1kg - Store 42,Groceries & Staples,973.65,1077.57,3611,2563,1250.67,3.9,37,Yes,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 33,Packaged Food,609.9,778.13,1871,1248,1313.55,3.6,313,No,Low Selling
+Tata Salt 1kg - Store 10,Groceries & Staples,239.37,274.96,1362,902,1927.22,3.6,34,No,Low Selling
+Colgate Strong Teeth 200g - Store 37,Personal Care,825.35,999.88,2524,1619,1770.75,3.9,174,No,Low Selling
+Surf Excel Easy Wash 1.5kg - Store 12,Home & Cleaning,358.18,396.79,4461,2854,1871.35,3.9,130,No,Low Selling
+Cello Plastic Container Set - Store 30,Home & Apparel,360.67,444.84,1020,695,1720.65,4.6,193,No,Low Selling
+Maggi 2-Minute Noodles 140g - Store 27,Packaged Food,51.17,59.59,3530,2986,663.38,4.9,176,No,Fast Selling
+Madhur Sugar 1kg - Store 39,Groceries & Staples,557.74,713.68,4535,2851,723.49,4.0,93,No,Low Selling
+Premia Cotton Bath Towel - Store 9,Home & Apparel,543.74,694.7,4584,3146,1289.94,4.1,120,No,Low Selling
+Toor Dal Premium 1kg - Store 21,Groceries & Staples,368.87,429.75,2724,1920,869.1,4.7,146,No,Low Selling
+Ariel Matic Front Load 2kg - Store 12,Home & Cleaning,896.33,1147.47,3860,2577,1215.04,3.9,296,Yes,Low Selling
+Colgate Strong Teeth 200g - Store 29,Personal Care,146.17,189.91,2150,1413,1091.55,3.7,339,No,Low Selling
+Parachute Coconut Oil 500ml - Store 33,Personal Care,343.5,434.56,3600,2203,1324.12,4.7,202,No,Low Selling
+Real Fruit Juice 1L - Store 43,Packaged Food,335.15,425.3,1265,812,1620.31,3.6,76,No,Low Selling
+Dove Cream Bath Soap 100g - Store 15,Personal Care,110.44,126.98,475,329,1573.24,4.4,169,No,Low Selling
+Toor Dal Premium 1kg - Store 2,Groceries & Staples,491.52,597.36,2133,1642,1281.85,4.3,275,Yes,Fast Selling
+Parachute Coconut Oil 500ml - Store 39,Personal Care,694.03,772.77,245,147,1733.59,4.0,178,Yes,Low Selling
+Kissan Mixed Fruit Jam 500g - Store 44,Packaged Food,521.42,583.46,4488,2564,1146.29,3.9,275,No,Low Selling
+Gemini Sunflower Oil 1L - Store 18,Groceries & Staples,173.84,225.95,531,449,1845.07,4.6,34,Yes,Fast Selling
+Harpic Toilet Cleaner 500ml - Store 3,Home & Cleaning,389.74,454.17,804,398,606.92,3.6,213,No,Low Selling
+Crystal Bed Sheet Double Size - Store 7,Home & Apparel,22.54,28.17,2732,1859,1931.99,3.8,49,No,Low Selling
+Lizol Floor Cleaner Citrus 1L - Store 43,Home & Cleaning,870.94,1098.55,4594,3181,1482.04,4.5,75,Yes,Low Selling
+Lays Classic Salted 52g - Store 18,Packaged Food,102.83,130.76,1063,712,1070.11,4.3,41,No,Low Selling
+Gemini Sunflower Oil 1L - Store 44,Groceries & Staples,605.33,786.64,2334,1222,795.73,3.7,99,Yes,Low Selling
+Lizol Floor Cleaner Citrus 1L - Store 38,Home & Cleaning,986.53,1132.83,2141,1611,1218.77,4.7,46,No,Fast Selling
+Harpic Toilet Cleaner 500ml - Store 37,Home & Cleaning,545.86,604.85,1928,1128,791.84,4.1,176,No,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 33,Packaged Food,925.56,1094.23,2208,1273,749.5,4.7,183,Yes,Low Selling
+Everest Garam Masala 100g - Store 44,Groceries & Staples,251.39,283.07,4168,2665,1426.03,4.6,333,Yes,Low Selling
+Real Fruit Juice 1L - Store 31,Packaged Food,764.76,844.67,1038,550,1284.63,4.4,137,No,Low Selling
+Prestige Pressure Cooker 3L - Store 11,Home & Apparel,540.64,633.68,4905,3882,1505.14,4.2,265,No,Fast Selling
+Bajaj Dx 2 Dry Iron - Store 4,Home & Apparel,726.11,912.54,906,832,1894.41,4.9,337,Yes,Fast Selling
+Vim Dishwash Gel 500ml - Store 18,Home & Cleaning,81.09,98.38,1563,853,1298.39,3.7,99,No,Low Selling
+Prestige Pressure Cooker 3L - Store 4,Home & Apparel,164.78,191.57,3515,2704,1371.4,4.5,212,No,Fast Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 49,Groceries & Staples,150.45,185.18,110,60,634.44,3.8,279,No,Low Selling
+Colgate Strong Teeth 200g - Store 34,Personal Care,693.42,794.94,1968,1314,1576.45,4.0,257,No,Low Selling
+Amul Butter 500g - Store 29,Packaged Food,847.55,934.74,4967,3416,1099.86,3.9,131,No,Low Selling
+Parle-G Biscuits 800g - Store 24,Packaged Food,754.62,945.44,984,879,1965.09,4.8,104,No,Fast Selling
+Colin Glass Cleaner 500ml - Store 22,Home & Cleaning,49.86,61.07,3664,2657,1734.76,4.9,245,No,Low Selling
+Brooke Bond Red Label Tea 500g - Store 2,Packaged Food,869.87,1089.48,1489,989,1283.72,3.8,232,No,Low Selling
+Nescafe Classic Coffee 50g - Store 44,Packaged Food,367.06,406.62,3501,1698,684.83,3.5,221,Yes,Low Selling
+JoyFit Men T-Shirt XL - Store 6,Home & Apparel,409.22,518.66,4421,3766,1789.12,4.5,278,No,Fast Selling
+Everest Garam Masala 100g - Store 42,Groceries & Staples,122.77,150.26,924,461,1699.67,4.1,271,No,Low Selling
+Parachute Coconut Oil 500ml - Store 25,Personal Care,742.66,900.61,2365,1381,776.88,3.6,208,No,Low Selling
+Lays Classic Salted 52g - Store 21,Packaged Food,198.64,243.32,1036,774,942.92,4.5,248,No,Low Selling
+India Gate Basmati Rice 1kg - Store 16,Groceries & Staples,572.69,728.97,2900,2096,1690.11,4.3,111,No,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 31,Groceries & Staples,843.9,1027.35,2653,1669,777.84,4.9,121,No,Low Selling
+Nivea Soft Moisturizer 200ml - Store 14,Personal Care,107.42,130.64,3945,2783,1876.63,3.8,204,No,Low Selling
+Madhur Sugar 1kg - Store 39,Groceries & Staples,544.63,707.0,1896,1031,1136.79,4.1,268,No,Low Selling
+Milton Thermosteel Flask 1L - Store 28,Home & Apparel,248.55,311.02,153,107,630.56,4.3,289,Yes,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 32,Packaged Food,356.07,423.17,826,515,1723.62,4.6,192,No,Low Selling
+Dove Cream Bath Soap 100g - Store 28,Personal Care,484.49,601.48,2836,1725,1060.26,4.3,77,No,Low Selling
+JoyFit Men T-Shirt XL - Store 49,Home & Apparel,368.0,433.45,3270,2276,1289.75,4.4,358,Yes,Low Selling
+Lizol Floor Cleaner Citrus 1L - Store 9,Home & Cleaning,655.85,751.46,2013,1141,668.46,3.8,357,No,Low Selling
+Parachute Coconut Oil 500ml - Store 45,Personal Care,489.99,597.48,1696,1045,503.88,4.7,145,No,Low Selling
+Gemini Sunflower Oil 1L - Store 22,Groceries & Staples,592.52,761.77,2014,1089,1456.98,4.1,254,No,Low Selling
+Harpic Toilet Cleaner 500ml - Store 32,Home & Cleaning,742.09,954.2,2566,1417,1272.76,3.7,357,Yes,Low Selling
+Maggi 2-Minute Noodles 140g - Store 5,Packaged Food,566.59,661.99,2837,2159,1390.31,4.4,176,No,Fast Selling
+Real Fruit Juice 1L - Store 23,Packaged Food,594.8,717.05,949,659,1690.62,3.8,92,No,Low Selling
+Maggi 2-Minute Noodles 140g - Store 5,Packaged Food,573.17,654.75,2209,1001,1469.91,3.6,323,No,Low Selling
+Colgate Strong Teeth 200g - Store 42,Personal Care,391.2,508.22,102,70,762.16,4.7,352,No,Low Selling
+Saffola Gold Oil 5L - Store 32,Groceries & Staples,350.7,454.59,4355,2267,1041.16,4.1,354,No,Low Selling
+Crystal Bed Sheet Double Size - Store 10,Home & Apparel,901.65,1108.94,4169,2273,1858.84,4.5,42,Yes,Low Selling
+Cello Plastic Container Set - Store 39,Home & Apparel,615.4,775.95,4976,3227,1654.92,3.9,218,No,Low Selling
+Prestige Pressure Cooker 3L - Store 15,Home & Apparel,259.47,322.53,992,740,1334.96,4.6,316,No,Low Selling
+Harpic Toilet Cleaner 500ml - Store 7,Home & Cleaning,508.28,619.41,2130,1035,883.47,3.7,237,No,Low Selling
+JoyFit Men T-Shirt XL - Store 29,Home & Apparel,343.74,381.78,3260,1778,953.09,4.0,143,No,Low Selling
+Parle-G Biscuits 800g - Store 47,Packaged Food,935.02,1113.56,2476,1476,1597.94,4.9,51,No,Low Selling
+JoyFit Men T-Shirt XL - Store 3,Home & Apparel,27.38,33.81,4775,3919,1776.76,4.6,243,No,Fast Selling
+Parle-G Biscuits 800g - Store 19,Packaged Food,240.83,297.55,2033,1607,1507.14,4.2,200,No,Fast Selling
+Kissan Mixed Fruit Jam 500g - Store 10,Packaged Food,378.05,444.07,1480,766,1714.29,4.0,352,No,Low Selling
+Vim Dishwash Gel 500ml - Store 28,Home & Cleaning,498.05,641.66,3781,2420,1649.98,4.7,83,No,Low Selling
+Vim Dishwash Gel 500ml - Store 29,Home & Cleaning,853.8,967.76,1390,1080,724.56,4.3,327,No,Fast Selling
+India Gate Basmati Rice 1kg - Store 15,Groceries & Staples,106.13,127.36,1740,1479,1135.92,4.6,349,No,Fast Selling
+JoyFit Men T-Shirt XL - Store 35,Home & Apparel,809.75,1002.61,2782,1911,729.48,4.6,155,No,Low Selling
+Parachute Coconut Oil 500ml - Store 6,Personal Care,74.54,92.39,1087,470,852.85,3.5,306,No,Low Selling
+Crystal Bed Sheet Double Size - Store 12,Home & Apparel,845.47,1039.7,1318,598,1803.89,3.7,233,No,Low Selling
+Real Fruit Juice 1L - Store 47,Packaged Food,70.6,81.55,1455,1025,1209.34,4.4,223,Yes,Low Selling
+Tata Salt 1kg - Store 38,Groceries & Staples,37.88,42.85,4365,2382,1303.04,3.7,198,No,Low Selling
+Real Fruit Juice 1L - Store 13,Packaged Food,703.02,862.74,4716,2243,767.67,3.9,181,No,Low Selling
+Pears Pure & Gentle Soap 125g - Store 29,Personal Care,997.31,1216.58,4235,3269,968.41,4.8,64,No,Fast Selling
+Comfort Fabric Conditioner 860ml - Store 19,Home & Cleaning,898.68,1020.78,1660,862,845.37,4.3,213,No,Low Selling
+Harpic Toilet Cleaner 500ml - Store 3,Home & Cleaning,584.48,725.36,1518,1222,809.28,4.6,315,No,Fast Selling
+Saffola Gold Oil 5L - Store 8,Groceries & Staples,919.05,1094.62,1054,641,1456.94,4.3,86,No,Low Selling
+Everest Garam Masala 100g - Store 8,Groceries & Staples,25.19,31.07,1083,571,885.33,4.3,251,No,Low Selling
+Gemini Sunflower Oil 1L - Store 20,Groceries & Staples,975.57,1236.51,1074,623,1448.02,3.6,332,No,Low Selling
+Surf Excel Easy Wash 1.5kg - Store 47,Home & Cleaning,500.93,568.03,4233,2503,587.68,4.0,192,No,Low Selling
+Real Fruit Juice 1L - Store 4,Packaged Food,728.44,804.07,4072,2988,712.66,3.9,48,No,Low Selling
+Nivea Soft Moisturizer 200ml - Store 21,Personal Care,824.44,1035.35,1013,640,911.81,4.0,293,Yes,Low Selling
+Ariel Matic Front Load 2kg - Store 3,Home & Cleaning,724.09,884.79,4649,2978,1395.57,4.6,311,No,Low Selling
+Ariel Matic Front Load 2kg - Store 45,Home & Cleaning,544.34,674.94,136,92,1513.76,4.0,142,No,Low Selling
+Nescafe Classic Coffee 50g - Store 8,Packaged Food,487.09,617.45,3487,1987,1164.08,4.1,356,No,Low Selling
+Cello Plastic Container Set - Store 23,Home & Apparel,841.81,1061.15,1811,1360,1168.69,4.1,59,Yes,Fast Selling
+Cello Plastic Container Set - Store 16,Home & Apparel,220.98,285.55,3120,1642,1586.78,3.6,164,No,Low Selling
+Saffola Gold Oil 5L - Store 13,Groceries & Staples,968.63,1169.32,895,581,523.73,4.1,96,Yes,Low Selling
+Haldirams Bhujia Sev 400g - Store 3,Packaged Food,716.73,858.43,4136,1941,1011.64,3.8,94,No,Low Selling
+Haldirams Bhujia Sev 400g - Store 48,Packaged Food,215.52,254.39,4788,2726,1728.06,3.8,321,No,Low Selling
+Premia Cotton Bath Towel - Store 9,Home & Apparel,741.52,838.46,3211,2060,1404.83,3.6,54,No,Low Selling
+Comfort Fabric Conditioner 860ml - Store 14,Home & Cleaning,539.24,654.92,1424,1004,1005.84,4.0,66,Yes,Low Selling
+Nescafe Classic Coffee 50g - Store 13,Packaged Food,713.09,823.91,417,260,1858.29,4.6,30,No,Low Selling
+Real Fruit Juice 1L - Store 7,Packaged Food,772.42,991.99,2496,1322,1658.93,3.9,66,No,Low Selling
+Amul Butter 500g - Store 15,Packaged Food,105.54,128.4,2262,1563,897.34,3.9,170,No,Low Selling
+Real Fruit Juice 1L - Store 7,Packaged Food,515.98,628.76,2845,2317,1467.93,4.4,261,No,Fast Selling
+Madhur Sugar 1kg - Store 38,Groceries & Staples,933.37,1092.96,1691,813,1393.63,3.8,165,Yes,Low Selling
+Lizol Floor Cleaner Citrus 1L - Store 34,Home & Cleaning,334.23,371.13,3211,2335,1101.78,4.8,217,No,Low Selling
+Tata Salt 1kg - Store 41,Groceries & Staples,602.01,666.03,4030,2430,1050.43,4.2,157,No,Low Selling
+JoyFit Men T-Shirt XL - Store 22,Home & Apparel,381.85,452.37,2096,1554,1015.34,4.1,230,No,Low Selling
+Surf Excel Easy Wash 1.5kg - Store 24,Home & Cleaning,465.18,519.57,1412,764,1425.73,4.3,156,Yes,Low Selling
+Amul Butter 500g - Store 49,Packaged Food,557.63,681.07,1385,690,1163.61,3.7,286,No,Low Selling
+Nescafe Classic Coffee 50g - Store 37,Packaged Food,557.94,712.04,4411,3351,1747.79,4.4,193,No,Fast Selling
+Kissan Mixed Fruit Jam 500g - Store 44,Packaged Food,217.7,277.91,2483,1227,1504.4,4.0,64,No,Low Selling
+Toor Dal Premium 1kg - Store 1,Groceries & Staples,690.88,851.03,3339,2475,604.9,4.8,223,Yes,Low Selling
+JoyFit Men T-Shirt XL - Store 10,Home & Apparel,106.11,121.2,2239,1250,1460.25,3.7,220,No,Low Selling
+Milton Thermosteel Flask 1L - Store 43,Home & Apparel,156.05,198.59,1804,1086,906.72,4.2,133,Yes,Low Selling
+Maggi 2-Minute Noodles 140g - Store 16,Packaged Food,22.66,28.94,462,293,1389.22,4.3,52,No,Low Selling
+Kissan Mixed Fruit Jam 500g - Store 46,Packaged Food,134.36,153.08,2704,1486,1520.2,3.5,294,No,Low Selling
+Brooke Bond Red Label Tea 500g - Store 8,Packaged Food,483.7,603.41,1816,953,846.24,4.0,319,No,Low Selling
+JoyFit Men T-Shirt XL - Store 49,Home & Apparel,613.98,710.56,4551,3277,1185.29,4.5,289,No,Low Selling
+Real Fruit Juice 1L - Store 25,Packaged Food,798.4,1006.41,4386,3558,785.49,4.6,104,No,Fast Selling
+Comfort Fabric Conditioner 860ml - Store 12,Home & Cleaning,124.57,161.87,3838,2592,578.51,3.9,101,No,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 25,Packaged Food,853.71,944.21,2569,1545,1067.71,4.6,288,No,Low Selling
+Colin Glass Cleaner 500ml - Store 17,Home & Cleaning,751.06,960.96,4895,3128,1044.42,4.9,217,No,Low Selling
+Real Fruit Juice 1L - Store 26,Packaged Food,420.35,514.73,656,427,1993.22,4.7,202,No,Low Selling
+Gemini Sunflower Oil 1L - Store 46,Groceries & Staples,934.28,1209.59,925,497,1169.53,3.7,319,No,Low Selling
+Vim Dishwash Gel 500ml - Store 48,Home & Cleaning,991.11,1182.4,2908,1944,1000.35,4.5,74,Yes,Low Selling
+Parle-G Biscuits 800g - Store 14,Packaged Food,220.9,280.43,4621,3020,1370.71,3.9,90,No,Low Selling
+Brooke Bond Red Label Tea 500g - Store 41,Packaged Food,391.64,435.69,2819,1712,633.15,4.9,112,Yes,Low Selling
+Gemini Sunflower Oil 1L - Store 36,Groceries & Staples,927.92,1082.93,3608,1855,1942.5,4.2,152,No,Low Selling
+Prestige Pressure Cooker 3L - Store 23,Home & Apparel,727.16,809.62,3841,2095,1452.44,3.7,45,No,Low Selling
+Maggi 2-Minute Noodles 140g - Store 43,Packaged Food,67.13,86.94,1674,1271,1632.26,4.5,95,No,Fast Selling
+Cadbury Dairy Milk Silk 60g - Store 6,Packaged Food,785.88,992.88,4098,2188,755.72,4.0,174,No,Low Selling
+Ariel Matic Front Load 2kg - Store 47,Home & Cleaning,831.38,1056.28,2229,1801,1114.22,4.9,191,No,Fast Selling
+Colin Glass Cleaner 500ml - Store 5,Home & Cleaning,755.49,972.76,2503,1694,1134.03,4.9,263,No,Low Selling
+India Gate Basmati Rice 1kg - Store 43,Groceries & Staples,803.55,897.58,3429,2746,1732.71,4.4,173,No,Fast Selling
+Haldirams Bhujia Sev 400g - Store 25,Packaged Food,828.63,975.4,688,465,501.86,3.7,217,No,Low Selling
+India Gate Basmati Rice 1kg - Store 18,Groceries & Staples,202.68,225.83,2112,1338,951.28,4.5,351,Yes,Low Selling
+Lays Classic Salted 52g - Store 13,Packaged Food,250.98,286.66,1647,806,1971.85,3.6,42,No,Low Selling
+Surf Excel Easy Wash 1.5kg - Store 43,Home & Cleaning,641.08,734.6,394,205,1212.33,3.5,213,No,Low Selling
+Prestige Pressure Cooker 3L - Store 14,Home & Apparel,909.71,1086.03,2085,1340,1073.79,4.7,140,No,Low Selling
+Real Fruit Juice 1L - Store 28,Packaged Food,329.87,380.58,3217,2042,679.74,3.8,319,No,Low Selling
+Dove Cream Bath Soap 100g - Store 18,Personal Care,596.54,668.24,1790,1273,1961.25,4.0,324,No,Low Selling
+Bajaj Dx 2 Dry Iron - Store 28,Home & Apparel,689.32,781.34,1236,1012,530.04,4.9,244,Yes,Fast Selling
+Kissan Mixed Fruit Jam 500g - Store 27,Packaged Food,462.91,522.84,2164,1538,1605.77,4.0,149,No,Low Selling
+Lays Classic Salted 52g - Store 32,Packaged Food,719.51,931.49,4555,2625,1652.9,3.9,84,No,Low Selling
+JoyFit Men T-Shirt XL - Store 47,Home & Apparel,901.67,1128.76,4895,3076,865.49,4.8,56,No,Low Selling
+Parle-G Biscuits 800g - Store 9,Packaged Food,631.62,817.03,4643,2948,1507.34,3.7,147,No,Low Selling
+Maggi 2-Minute Noodles 140g - Store 40,Packaged Food,548.99,652.17,4870,3253,639.39,4.6,250,No,Low Selling
+Gillette Mach3 Razor - Store 32,Personal Care,449.97,520.02,1107,905,885.57,4.9,260,Yes,Fast Selling
+Everest Garam Masala 100g - Store 20,Groceries & Staples,585.94,738.08,2614,1743,1681.85,4.8,82,No,Low Selling
+Crystal Bed Sheet Double Size - Store 28,Home & Apparel,368.26,429.12,3626,2005,1797.03,4.4,324,No,Low Selling
+Harpic Toilet Cleaner 500ml - Store 33,Home & Cleaning,403.65,468.18,4781,3533,1412.73,3.9,350,Yes,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 4,Groceries & Staples,541.22,620.51,1347,687,1260.26,3.9,262,No,Low Selling
+Saffola Gold Oil 5L - Store 46,Groceries & Staples,85.29,96.03,4002,3482,738.96,4.6,187,No,Fast Selling
+Parachute Coconut Oil 500ml - Store 34,Personal Care,244.44,281.42,1535,1359,594.66,4.7,298,No,Fast Selling
+Pears Pure & Gentle Soap 125g - Store 48,Personal Care,551.99,646.42,671,494,676.47,4.2,50,No,Low Selling
+Nivea Soft Moisturizer 200ml - Store 3,Personal Care,442.9,546.89,2482,1567,841.04,3.8,82,Yes,Low Selling
+Colin Glass Cleaner 500ml - Store 26,Home & Cleaning,346.16,385.11,1345,798,1012.51,3.7,304,No,Low Selling
+Himalaya Neem Face Wash 100ml - Store 8,Personal Care,735.94,840.52,2184,1420,1071.36,3.6,342,Yes,Low Selling
+Amul Butter 500g - Store 6,Packaged Food,699.84,883.06,377,237,1019.48,4.5,310,No,Low Selling
+Premia Cotton Bath Towel - Store 16,Home & Apparel,183.4,207.13,1987,1244,858.58,4.1,243,Yes,Low Selling
+India Gate Basmati Rice 1kg - Store 24,Groceries & Staples,881.06,1029.54,4679,3668,1264.59,4.8,60,No,Fast Selling
+Cadbury Dairy Milk Silk 60g - Store 48,Packaged Food,505.52,643.49,1365,913,1737.93,4.5,212,No,Low Selling
+Colin Glass Cleaner 500ml - Store 39,Home & Cleaning,746.63,844.43,4926,2806,919.56,3.8,52,No,Low Selling
+Ariel Matic Front Load 2kg - Store 30,Home & Cleaning,581.69,649.48,1140,717,1913.58,4.4,61,No,Low Selling
+Parle-G Biscuits 800g - Store 45,Packaged Food,997.74,1194.2,1017,665,1810.0,4.1,103,No,Low Selling
+Ariel Matic Front Load 2kg - Store 13,Home & Cleaning,757.36,878.9,985,760,742.65,4.3,39,No,Fast Selling
+Ariel Matic Front Load 2kg - Store 5,Home & Cleaning,712.84,864.45,2852,1721,1679.41,4.5,83,No,Low Selling
+Toor Dal Premium 1kg - Store 25,Groceries & Staples,783.0,987.18,121,103,1361.88,4.6,81,Yes,Fast Selling
+Himalaya Neem Face Wash 100ml - Store 20,Personal Care,160.27,180.69,4669,3691,1349.86,4.7,177,No,Fast Selling
+Milton Thermosteel Flask 1L - Store 18,Home & Apparel,220.45,268.1,3291,2279,1086.56,3.9,189,No,Low Selling
+Real Fruit Juice 1L - Store 47,Packaged Food,719.78,864.53,2453,1364,1251.73,3.5,43,No,Low Selling
+Saffola Gold Oil 5L - Store 18,Groceries & Staples,504.1,569.04,4899,3848,1095.77,4.5,207,No,Fast Selling
+Madhur Sugar 1kg - Store 2,Groceries & Staples,759.54,930.28,786,342,1309.6,3.6,82,No,Low Selling
+Bajaj Dx 2 Dry Iron - Store 10,Home & Apparel,120.86,139.56,384,265,1441.93,3.9,364,No,Low Selling
+Tata Salt 1kg - Store 45,Groceries & Staples,545.75,653.57,4911,2110,1511.46,3.5,51,Yes,Low Selling
+Toor Dal Premium 1kg - Store 47,Groceries & Staples,391.25,436.81,3847,3155,1298.72,4.5,59,Yes,Fast Selling
+Cadbury Dairy Milk Silk 60g - Store 12,Packaged Food,467.86,557.65,862,604,1582.13,3.7,220,No,Low Selling
+Nescafe Classic Coffee 50g - Store 47,Packaged Food,611.88,710.57,2528,1563,711.92,4.4,289,No,Low Selling
+JoyFit Men T-Shirt XL - Store 13,Home & Apparel,512.24,647.72,2607,1720,817.97,4.9,234,Yes,Low Selling
+Prestige Pressure Cooker 3L - Store 47,Home & Apparel,549.06,610.22,128,79,1728.1,3.6,88,No,Low Selling
+Parachute Coconut Oil 500ml - Store 11,Personal Care,496.63,587.87,1006,498,983.79,3.6,293,No,Low Selling
+Gillette Mach3 Razor - Store 19,Personal Care,420.78,501.44,3204,2314,534.34,4.0,41,No,Low Selling
+Nescafe Classic Coffee 50g - Store 35,Packaged Food,776.44,966.67,4099,2450,730.69,4.7,148,No,Low Selling
+Lizol Floor Cleaner Citrus 1L - Store 39,Home & Cleaning,31.96,38.83,3094,1514,835.42,3.8,319,Yes,Low Selling
+Surf Excel Easy Wash 1.5kg - Store 26,Home & Cleaning,606.47,748.05,2606,1965,1935.98,4.0,277,No,Fast Selling
+Lizol Floor Cleaner Citrus 1L - Store 46,Home & Cleaning,574.2,720.86,4765,2867,1359.56,3.6,156,No,Low Selling
+Amul Butter 500g - Store 14,Packaged Food,721.86,918.52,3709,3058,1899.1,4.6,104,No,Fast Selling
+Lays Classic Salted 52g - Store 45,Packaged Food,607.05,705.86,3653,2137,1362.75,4.1,233,No,Low Selling
+Milton Thermosteel Flask 1L - Store 44,Home & Apparel,830.26,1002.63,1553,1195,1219.03,4.6,78,No,Fast Selling
+Lays Classic Salted 52g - Store 24,Packaged Food,959.89,1217.16,4933,3826,970.59,4.8,108,No,Fast Selling
+Colin Glass Cleaner 500ml - Store 41,Home & Cleaning,355.67,461.62,3456,2130,1409.56,3.8,270,No,Low Selling
+Dove Cream Bath Soap 100g - Store 1,Personal Care,242.8,310.28,615,474,708.8,4.6,183,No,Fast Selling
+Nivea Soft Moisturizer 200ml - Store 43,Personal Care,435.12,510.96,138,79,1847.39,3.6,303,No,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 22,Groceries & Staples,302.17,344.18,3442,2478,1744.0,4.8,125,No,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 23,Groceries & Staples,622.65,745.86,986,604,976.3,4.4,243,Yes,Low Selling
+Premia Cotton Bath Towel - Store 19,Home & Apparel,913.62,1140.5,2944,2404,1929.2,4.7,323,Yes,Fast Selling
+Cadbury Dairy Milk Silk 60g - Store 18,Packaged Food,156.33,187.36,2304,1095,1737.8,3.5,238,No,Low Selling
+Parle-G Biscuits 800g - Store 12,Packaged Food,118.78,142.14,1198,746,1499.46,3.7,117,No,Low Selling
+Prestige Pressure Cooker 3L - Store 28,Home & Apparel,270.9,343.41,1923,1048,682.64,4.0,335,No,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 28,Groceries & Staples,731.57,857.61,3301,2162,1217.35,4.0,293,Yes,Low Selling
+Parachute Coconut Oil 500ml - Store 33,Personal Care,601.1,764.57,3255,2131,1259.16,3.8,354,No,Low Selling
+Bajaj Dx 2 Dry Iron - Store 19,Home & Apparel,120.17,141.96,3193,1728,848.83,4.0,349,No,Low Selling
+Madhur Sugar 1kg - Store 28,Groceries & Staples,920.38,1072.84,3630,1668,619.95,3.7,186,No,Low Selling
+Ariel Matic Front Load 2kg - Store 49,Home & Cleaning,794.28,945.83,3878,2053,1665.09,4.1,185,No,Low Selling
+Kissan Mixed Fruit Jam 500g - Store 37,Packaged Food,42.56,53.31,2996,2238,683.05,4.6,168,Yes,Low Selling
+Gemini Sunflower Oil 1L - Store 26,Groceries & Staples,658.34,740.76,3553,2678,1391.44,4.2,150,No,Fast Selling
+Nivea Soft Moisturizer 200ml - Store 35,Personal Care,775.82,883.88,3611,1556,1904.67,3.5,94,No,Low Selling
+Lays Classic Salted 52g - Store 34,Packaged Food,386.95,499.28,1088,764,1814.16,4.1,136,No,Low Selling
+Parachute Coconut Oil 500ml - Store 35,Personal Care,87.54,99.37,4216,2123,916.63,3.5,176,No,Low Selling
+Milton Thermosteel Flask 1L - Store 40,Home & Apparel,95.77,116.22,4126,3103,1777.17,4.9,166,No,Fast Selling
+Ariel Matic Front Load 2kg - Store 16,Home & Cleaning,122.16,148.53,4279,2929,500.5,3.7,191,No,Low Selling
+Kissan Mixed Fruit Jam 500g - Store 38,Packaged Food,843.63,1010.61,1782,1148,526.53,4.5,129,Yes,Low Selling
+Pears Pure & Gentle Soap 125g - Store 13,Personal Care,912.47,1121.38,4765,3562,1403.83,4.9,336,No,Low Selling
+Amul Butter 500g - Store 23,Packaged Food,140.35,160.84,4063,2309,1047.2,4.7,170,No,Low Selling
+Madhur Sugar 1kg - Store 22,Groceries & Staples,251.19,304.07,1033,584,1079.69,4.5,112,Yes,Low Selling
+Nescafe Classic Coffee 50g - Store 16,Packaged Food,182.21,213.99,3698,2400,1346.66,4.7,206,Yes,Low Selling
+Madhur Sugar 1kg - Store 28,Groceries & Staples,202.59,249.66,3333,1991,787.67,4.9,227,No,Low Selling
+Nivea Soft Moisturizer 200ml - Store 48,Personal Care,840.74,948.56,2080,1502,817.63,4.4,141,Yes,Low Selling
+Parachute Coconut Oil 500ml - Store 35,Personal Care,345.5,419.5,1955,1259,1226.9,4.3,85,No,Low Selling
+Lays Classic Salted 52g - Store 45,Packaged Food,325.22,369.79,3156,2199,1631.38,4.4,208,No,Low Selling
+Lays Classic Salted 52g - Store 46,Packaged Food,242.85,280.67,892,495,1429.25,4.2,215,No,Low Selling
+Comfort Fabric Conditioner 860ml - Store 8,Home & Cleaning,615.74,704.25,891,551,946.03,4.4,247,No,Low Selling
+Bajaj Dx 2 Dry Iron - Store 44,Home & Apparel,391.72,445.22,1909,1302,1145.51,4.1,345,No,Low Selling
+Crystal Bed Sheet Double Size - Store 22,Home & Apparel,749.36,948.05,2355,1678,756.0,3.8,246,No,Low Selling
+Real Fruit Juice 1L - Store 21,Packaged Food,221.47,256.27,3710,1695,611.94,3.7,149,Yes,Low Selling
+Nescafe Classic Coffee 50g - Store 26,Packaged Food,792.03,1018.09,1707,1120,1674.04,3.6,204,No,Low Selling
+Milton Thermosteel Flask 1L - Store 40,Home & Apparel,611.65,791.47,1084,678,898.08,3.9,52,No,Low Selling
+Colin Glass Cleaner 500ml - Store 21,Home & Cleaning,131.98,160.26,3776,2167,766.65,3.6,242,No,Low Selling
+Sunsilk Black Shine Shampoo 340ml - Store 25,Personal Care,426.21,481.02,3480,2319,1537.43,4.3,264,Yes,Low Selling
+Madhur Sugar 1kg - Store 41,Groceries & Staples,866.25,1017.77,619,301,1427.08,3.9,42,No,Low Selling
+Crystal Bed Sheet Double Size - Store 1,Home & Apparel,924.5,1164.45,690,409,1449.78,4.7,130,Yes,Low Selling
+Premia Cotton Bath Towel - Store 6,Home & Apparel,476.39,559.03,1150,670,843.34,3.6,53,Yes,Low Selling
+Brooke Bond Red Label Tea 500g - Store 23,Packaged Food,491.22,548.89,3733,2040,848.97,3.8,40,No,Low Selling
+Sunsilk Black Shine Shampoo 340ml - Store 23,Personal Care,920.09,1114.56,4544,3766,831.2,4.5,302,No,Fast Selling
+Lizol Floor Cleaner Citrus 1L - Store 43,Home & Cleaning,595.33,755.49,1059,676,760.63,4.3,310,Yes,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 43,Packaged Food,52.19,65.72,792,370,1483.59,3.6,123,Yes,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 23,Groceries & Staples,914.49,1037.97,3999,3195,1772.02,4.7,230,Yes,Fast Selling
+Madhur Sugar 1kg - Store 32,Groceries & Staples,263.26,325.01,4573,3020,1586.48,4.7,50,No,Low Selling
+Tata Salt 1kg - Store 30,Groceries & Staples,586.08,670.53,3046,1910,1688.14,4.0,240,Yes,Low Selling
+Parachute Coconut Oil 500ml - Store 13,Personal Care,182.2,208.37,626,422,1107.2,4.0,169,Yes,Low Selling
+Maggi 2-Minute Noodles 140g - Store 43,Packaged Food,53.2,67.82,3324,2980,1481.11,4.9,322,No,Fast Selling
+Parachute Coconut Oil 500ml - Store 18,Personal Care,325.24,374.0,2353,1816,1031.35,4.4,327,No,Fast Selling
+India Gate Basmati Rice 1kg - Store 23,Groceries & Staples,784.89,904.7,3444,2420,1288.26,4.2,130,No,Low Selling
+Amul Butter 500g - Store 15,Packaged Food,292.04,321.28,4065,3201,1222.45,4.7,333,No,Fast Selling
+Cadbury Dairy Milk Silk 60g - Store 33,Packaged Food,235.7,300.31,1975,1434,765.33,3.9,57,Yes,Low Selling
+Haldirams Bhujia Sev 400g - Store 21,Packaged Food,228.43,287.48,1863,1074,1080.62,4.1,70,No,Low Selling
+Harpic Toilet Cleaner 500ml - Store 39,Home & Cleaning,524.87,643.21,620,290,1945.73,3.9,332,No,Low Selling
+Maggi 2-Minute Noodles 140g - Store 23,Packaged Food,976.03,1220.09,1116,713,872.87,4.6,175,No,Low Selling
+Nivea Soft Moisturizer 200ml - Store 27,Personal Care,469.81,531.08,216,125,700.71,4.3,285,No,Low Selling
+JoyFit Men T-Shirt XL - Store 45,Home & Apparel,566.16,674.67,2533,1853,1127.87,4.4,256,No,Low Selling
+Real Fruit Juice 1L - Store 44,Packaged Food,863.42,1010.41,683,437,1685.51,3.9,265,No,Low Selling
+Real Fruit Juice 1L - Store 18,Packaged Food,544.37,609.02,494,303,1373.22,3.8,42,Yes,Low Selling
+Milton Thermosteel Flask 1L - Store 24,Home & Apparel,200.77,240.37,3888,1978,1521.46,4.2,239,No,Low Selling
+Nivea Soft Moisturizer 200ml - Store 47,Personal Care,313.6,402.71,2868,2207,784.54,4.5,258,No,Fast Selling
+Gemini Sunflower Oil 1L - Store 40,Groceries & Staples,323.74,358.71,4267,2556,1428.42,4.2,129,No,Low Selling
+Aashirvaad Whole Wheat Atta 5kg - Store 42,Groceries & Staples,409.37,474.17,3960,2308,985.25,3.5,60,No,Low Selling
+Real Fruit Juice 1L - Store 7,Packaged Food,438.25,500.27,373,278,1751.46,4.7,45,Yes,Low Selling
+Prestige Pressure Cooker 3L - Store 48,Home & Apparel,803.79,922.45,2113,1095,1443.95,3.6,166,No,Low Selling
+Sunsilk Black Shine Shampoo 340ml - Store 20,Personal Care,362.4,464.48,4533,2815,798.28,4.8,358,No,Low Selling
+Kissan Mixed Fruit Jam 500g - Store 27,Packaged Food,478.87,571.59,1489,659,596.93,3.5,195,No,Low Selling
+Gillette Mach3 Razor - Store 6,Personal Care,632.48,754.71,3666,2939,563.95,4.5,339,No,Fast Selling
+Nivea Soft Moisturizer 200ml - Store 27,Personal Care,390.17,488.54,4802,3185,1057.11,3.6,129,No,Low Selling
+Brooke Bond Red Label Tea 500g - Store 9,Packaged Food,839.83,949.76,265,210,898.78,4.8,138,No,Fast Selling
+India Gate Basmati Rice 1kg - Store 45,Groceries & Staples,595.7,713.32,1667,890,1469.14,4.2,202,No,Low Selling
+JoyFit Men T-Shirt XL - Store 31,Home & Apparel,308.16,365.48,828,453,1249.0,3.7,266,No,Low Selling
+Colin Glass Cleaner 500ml - Store 21,Home & Cleaning,719.78,877.69,2143,1466,899.03,4.0,191,No,Low Selling
+Surf Excel Easy Wash 1.5kg - Store 26,Home & Cleaning,537.09,698.17,4297,2775,723.86,3.7,245,No,Low Selling
+Lays Classic Salted 52g - Store 40,Packaged Food,543.77,681.83,3596,1706,690.8,3.7,293,No,Low Selling
+Saffola Gold Oil 5L - Store 48,Groceries & Staples,491.47,579.72,878,505,1796.99,4.8,292,Yes,Low Selling
+Kissan Mixed Fruit Jam 500g - Store 45,Packaged Food,507.07,641.7,313,217,865.22,4.1,321,No,Low Selling
+Lays Classic Salted 52g - Store 13,Packaged Food,770.05,873.35,3862,2575,1477.57,4.6,303,No,Low Selling
+Sunsilk Black Shine Shampoo 340ml - Store 49,Personal Care,120.92,133.75,1676,1016,1716.03,4.4,32,No,Low Selling
+Lays Classic Salted 52g - Store 23,Packaged Food,347.68,396.66,2548,1355,1421.12,4.4,57,No,Low Selling
+Premia Cotton Bath Towel - Store 20,Home & Apparel,93.99,109.79,3036,1772,1789.35,3.7,355,No,Low Selling
+Everest Garam Masala 100g - Store 37,Groceries & Staples,758.18,911.42,3217,2195,1088.59,3.8,178,Yes,Low Selling
+Tata Salt 1kg - Store 28,Groceries & Staples,286.86,350.84,691,594,1934.33,4.6,57,No,Fast Selling
+Colgate Strong Teeth 200g - Store 17,Personal Care,899.48,1153.24,2820,2205,699.72,4.9,339,No,Fast Selling
+Kissan Mixed Fruit Jam 500g - Store 28,Packaged Food,536.05,644.32,813,494,653.22,3.9,94,No,Low Selling
+Crystal Bed Sheet Double Size - Store 41,Home & Apparel,804.73,965.88,1035,508,1488.04,3.9,50,Yes,Low Selling
+Parle-G Biscuits 800g - Store 2,Packaged Food,979.35,1087.13,4437,2952,1914.25,4.2,281,No,Low Selling
+Comfort Fabric Conditioner 860ml - Store 25,Home & Cleaning,842.99,933.18,101,72,1713.33,4.9,264,No,Low Selling
+Crystal Bed Sheet Double Size - Store 41,Home & Apparel,869.65,1052.48,2948,1868,614.63,3.9,256,Yes,Low Selling
+Sunsilk Black Shine Shampoo 340ml - Store 6,Personal Care,419.82,498.59,4144,2501,919.05,4.1,42,No,Low Selling
+Milton Thermosteel Flask 1L - Store 11,Home & Apparel,560.69,710.86,2049,1317,1895.48,4.7,342,No,Low Selling
+Dove Cream Bath Soap 100g - Store 38,Personal Care,268.81,304.33,1017,450,879.59,3.5,78,Yes,Low Selling
+Maggi 2-Minute Noodles 140g - Store 6,Packaged Food,212.19,234.47,3274,1674,1671.76,3.6,147,No,Low Selling
+JoyFit Men T-Shirt XL - Store 45,Home & Apparel,515.4,613.23,2341,1276,1737.7,4.3,83,No,Low Selling
+JoyFit Men T-Shirt XL - Store 11,Home & Apparel,603.15,692.11,189,120,1243.18,4.8,167,No,Low Selling
+Crystal Bed Sheet Double Size - Store 14,Home & Apparel,352.49,391.24,1809,1300,1079.52,3.8,82,No,Low Selling
+Vim Dishwash Gel 500ml - Store 2,Home & Cleaning,578.05,719.63,2269,1439,1175.19,4.2,73,Yes,Low Selling
+Bajaj Dx 2 Dry Iron - Store 40,Home & Apparel,889.71,998.54,4338,2796,840.45,4.1,332,Yes,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 3,Packaged Food,565.59,690.96,3141,2389,1834.09,4.2,82,Yes,Fast Selling
+Maggi 2-Minute Noodles 140g - Store 35,Packaged Food,726.4,839.87,205,171,1175.93,4.4,103,Yes,Fast Selling
+Colin Glass Cleaner 500ml - Store 33,Home & Cleaning,809.21,918.21,986,665,1823.69,4.2,75,No,Low Selling
+Cadbury Dairy Milk Silk 60g - Store 24,Packaged Food,988.95,1162.96,527,382,658.54,4.1,42,No,Low Selling
+Milton Thermosteel Flask 1L - Store 19,Home & Apparel,611.13,770.2,1995,1197,1982.41,4.2,194,No,Low Selling
+Nivea Soft Moisturizer 200ml - Store 18,Personal Care,810.71,955.36,416,252,1164.91,4.3,131,No,Low Selling
+Gillette Mach3 Razor - Store 49,Personal Care,963.4,1204.4,734,467,571.75,4.3,309,Yes,Low Selling
+Colin Glass Cleaner 500ml - Store 24,Home & Cleaning,945.52,1063.8,2025,1590,557.03,4.7,287,No,Fast Selling
+Parle-G Biscuits 800g - Store 45,Packaged Food,158.26,198.55,2156,1302,1619.31,3.6,167,No,Low Selling
+JoyFit Men T-Shirt XL - Store 35,Home & Apparel,418.26,479.91,3244,2166,1488.55,4.7,192,Yes,Low Selling
+Nescafe Classic Coffee 50g - Store 1,Packaged Food,337.51,416.99,2370,1440,1703.2,4.7,140,No,Low Selling
+Surf Excel Easy Wash 1.5kg - Store 36,Home & Cleaning,105.19,127.61,1539,985,658.05,3.9,131,No,Low Selling
+Harpic Toilet Cleaner 500ml - Store 25,Home & Cleaning,640.58,823.68,652,344,553.36,4.1,46,No,Low Selling
+Parle-G Biscuits 800g - Store 45,Packaged Food,741.19,872.72,815,536,1262.87,4.1,297,No,Low Selling
+Ariel Matic Front Load 2kg - Store 49,Home & Cleaning,851.17,947.55,4011,2568,1081.39,3.8,211,No,Low Selling
+Gillette Mach3 Razor - Store 43,Personal Care,140.32,154.89,1813,1256,1192.92,4.1,53,No,Low Selling
+Lizol Floor Cleaner Citrus 1L - Store 34,Home & Cleaning,878.92,1112.16,3489,2169,1987.38,3.6,58,No,Low Selling
+Crystal Bed Sheet Double Size - Store 25,Home & Apparel,650.07,783.3,1207,852,1956.12,3.9,200,No,Low Selling
+Nivea Soft Moisturizer 200ml - Store 16,Personal Care,709.87,890.92,4306,3070,1913.47,4.6,257,No,Low Selling
+Lizol Floor Cleaner Citrus 1L - Store 34,Home & Cleaning,912.41,1046.43,350,233,1675.76,3.9,217,No,Low Selling
+Nivea Soft Moisturizer 200ml - Store 29,Personal Care,632.27,739.13,2530,1900,1032.26,4.6,259,No,Fast Selling
+Dove Cream Bath Soap 100g - Store 19,Personal Care,349.15,386.17,2154,1203,1118.2,4.2,350,No,Low Selling
+Everest Garam Masala 100g - Store 23,Groceries & Staples,828.61,1070.81,558,319,1324.42,4.7,148,No,Low Selling
+Amul Butter 500g - Store 19,Packaged Food,375.8,463.58,307,184,1745.8,4.3,185,No,Low Selling
+Pears Pure & Gentle Soap 125g - Store 25,Personal Care,53.54,68.89,999,528,603.07,3.5,301,Yes,Low Selling

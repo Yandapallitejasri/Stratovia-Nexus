@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost Matrix | Stratovia Nexus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2 style="font-size:1.8rem;margin-bottom:40px;letter-spacing:-1px;color:white;">Stratovia <span style="color:var(--accent);">Nexus</span></h2>
+        <nav style="display:flex;flex-direction:column;gap:5px;">
+            {% if session.get('is_admin') %}
+            <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a>
+            <a href="/upload" class="nav-item {% if request.path == '/upload' %}active{% endif %}">📁 Upload Dataset</a>
+            <a href="/view_data" class="nav-item {% if request.path == '/view_data' %}active{% endif %}">👁️ View Dataset</a>
+            <a href="/train" class="nav-item {% if request.path == '/train' %}active{% endif %}">⚙️ Model Selection</a>
+            <a href="/costs" class="nav-item {% if request.path == '/costs' %}active{% endif %}">💰 Cost Matrix</a>
+            <a href="/user_management" class="nav-item {% if request.path == '/user_management' %}active{% endif %}">👥 User Management</a>
+            <a href="/sales_view" class="nav-item {% if request.path == '/sales_view' %}active{% endif %}">📈 Sales View</a>
+            <a href="/performance" class="nav-item {% if request.path == '/performance' %}active{% endif %}">📉 Performance</a>
+            {% else %}
+            <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a>
+            <a href="/worker_tasks" class="nav-item {% if request.path == '/worker_tasks' %}active{% endif %}">📋 Tasks</a>
+            <a href="/costs" class="nav-item {% if request.path == '/costs' %}active{% endif %}">💰 Cost Matrix</a>
+            <a href="/inventory" class="nav-item {% if request.path == '/inventory' %}active{% endif %}">📦 Inventory</a>
+            {% endif %}
+        </nav>
+        <a href="/logout"
+            style="background:#ef4444;color:white;font-weight:800;border-radius:12px;text-align:center;box-shadow:0 8px 15px rgba(239, 68, 68, 0.3); padding:15px; border:none; display:block; text-decoration:none;">
+            🔒 Logout Securely
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <header style="margin-bottom:40px;">
+            <h1 style="font-weight:800;font-size:2.2rem;letter-spacing:-1px;">Financial Portfolio Matrix</h1>
+            <p style="color:var(--text-dim);font-weight:500;">Manage product unit costs and profit margins</p>
+        </header>
+
+        <div class="glass animate-fade" style="padding:0;overflow:hidden;border-radius:20px;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Product Specification</th>
+                        <th>Received Stock</th>
+                        <th>Market Price (₹)</th>
+                        <th>Gross Margin</th>
+                        <th>Financial Health</th>
+                        {% if session.get('is_admin') %}
+                        <th>Action</th>
+                        {% endif %}
+                    </tr>
+
+                </thead>
+                <tbody id="cost-table">
+                    <!-- Populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script>
+    const isAdmin = JSON.parse('{{ session.get("is_admin")|tojson|safe }}');
+    
+    async function loadCosts() {
+        try {
+            const res = await fetch('/api/inventory');
+            const data = await res.json();
+            const table = document.getElementById('cost-table');
+            
+            table.innerHTML = '';
+            data.forEach((p, idx) => {
+                const tr = document.createElement('tr');
+                const displayCost = (p.cost).toFixed(2);
+                const displayPrice = (p.price).toFixed(2);
+                let marginCalc = Math.abs((p.price - p.cost) / p.price * 100);
+                while (marginCalc >= 100) {
+                    marginCalc /= 10;
+                }
+                const margin = marginCalc.toFixed(1);
+                const healthClass = margin > 30 ? 'badge-success' : 'badge-warning';
+                
+                const priceField = isAdmin 
+                    ? `<input type="number" step="0.01" value="${displayPrice}" id="price-${idx}" class="form-input" style="padding:5px 10px;width:100px;">`
+                    : `<span>₹${displayPrice}</span>`;
+                    
+                const actionField = isAdmin
+                    ? `<button onclick="updatePrice('${p.name}', ${idx})" class="btn btn-primary" style="padding:6px 15px;font-size:0.85rem;" id="btn-${idx}">Save</button>`
+                    : `<span class="badge" style="background:#e2e8f0;color:var(--text-dim);">Read Only</span>`;
+                
+                tr.innerHTML = `
+                    <td style="font-weight:700;" id="prod-${idx}">${p.name}</td>
+                    <td style="font-weight:600;color:var(--primary);">${p.received} Units</td>
+                    <td style="font-weight:700;">${priceField}</td>
+                    <td style="font-weight:600;">${margin}%</td>
+                    <td><span class="badge ${healthClass}">${margin > 30 ? 'Healthy' : 'Thin'}</span></td>
+                    ${isAdmin ? `<td>${actionField}</td>` : ''}
+                `;
+
+                table.appendChild(tr);
+            });
+        } catch(e) {}
+    }
+
+    async function updatePrice(product, idx) {
+        const newPrice = document.getElementById('price-' + idx).value;
+        const btn = document.getElementById('btn-' + idx);
+        btn.innerText = 'Saving...';
+        
+        try {
+            const res = await fetch('/api/update_price', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({product: product, price: newPrice})
+            });
+            const data = await res.json();
+            if(data.success) {
+                btn.innerText = 'Saved!';
+                btn.style.background = 'var(--success)';
+                setTimeout(() => {
+                    btn.innerText = 'Save';
+                    btn.style.background = 'var(--primary)';
+                    loadCosts(); // Reload to update margins
+                }, 1500);
+            } else {
+                alert("Failed to update: " + data.message);
+                btn.innerText = 'Save';
+            }
+        } catch(e) {
+            alert("Error connecting to server.");
+            btn.innerText = 'Save';
+        }
+    }
+    loadCosts();
+</script>
+</body>
+</html>

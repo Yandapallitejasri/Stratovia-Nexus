@@ -1,0 +1,3 @@
+Date,Product_ID,Category,Region,Season,Price,Sales_Volume,Churn_Risk,Received_Stock,Remaining_Stock
+2024-01-01,PROD_001,Electronics,North,Winter,299,150,0.1,500,350
+2024-01-02,PROD_002,Apparel,South,Winter,49,450,0.05,1000,550

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Analytics | Stratovia Nexus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2 style="font-size:1.8rem;margin-bottom:40px;letter-spacing:-1px;color:white;">Stratovia <span style="color:var(--accent);">Nexus</span></h2>
+        <nav style="display:flex;flex-direction:column;gap:5px;">
+                {% if session.get('is_admin') %}
+                <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a>
+                <a href="/upload" class="nav-item">📁 Upload Dataset</a>
+                <a href="/view_data" class="nav-item">👁️ View Dataset</a>
+                <a href="/train" class="nav-item">⚙️ Model Selection</a>
+                <a href="/costs" class="nav-item">💰 Cost Matrix</a>
+                <a href="/user_management" class="nav-item">👥 User Management</a>
+                <a href="/sales_view" class="nav-item">📈 Sales View</a>
+                <a href="/performance" class="nav-item active">📉 Performance</a>
+                {% else %}
+                <a href="/dashboard" class="nav-item">📊 Dashboard</a>
+                <a href="/worker_tasks" class="nav-item">📋 Tasks</a>
+                <a href="/costs" class="nav-item">💰 Cost Matrix</a>
+                <a href="/inventory" class="nav-item">📦 Inventory</a>
+                {% endif %}
+        </nav>
+        <a href="/logout"
+            style="background:#ef4444;color:white;font-weight:800;border-radius:12px;text-align:center;box-shadow:0 8px 15px rgba(239, 68, 68, 0.3); padding:15px; border:none; display:block; text-decoration:none;">
+            🔒 Logout Securely
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <header style="margin-bottom:40px;">
+            <h1 style="font-weight:800;font-size:2.2rem;letter-spacing:-1px;">Comparative Model Analytics</h1>
+            <p style="color:var(--text-dim);font-weight:500;">High-precision validation across multiple algorithms</p>
+        </header>
+
+        <!-- Metric Grid -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-bottom:35px;">
+            {% for name, m in metrics.items() %}
+            <div class="glass animate-fade" style="padding:25px;border-top:5px solid var(--primary);">
+                <p style="color:var(--text-dim);font-size:0.85rem;font-weight:700;text-transform:uppercase;">{{ name }}</p>
+                <div style="display:flex;justify-content:space-between;align-items:end;margin-top:15px;">
+                    <div>
+                        <h2 style="font-size:2.2rem;font-weight:800;">{{ m.accuracy }}%</h2>
+                        <p style="color:var(--success);font-weight:700;font-size:0.8rem;">F1 Score: {{ m.f1 }}%</p>
+                    </div>
+                    <div style="text-align:right;">
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Metric Chart -->
+        <div class="glass animate-fade" style="padding:40px;margin-bottom:35px;">
+            <h3 style="font-weight:800;margin-bottom:30px;display:flex;align-items:center;gap:12px;">
+                <span style="color:var(--primary);">📊</span> Cross-Model Comparison (0-100%)
+            </h3>
+            <div style="height:400px;background:#f8fafc;padding:25px;border-radius:20px;border:1px solid #e2e8f0;">
+                <canvas id="metricsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Confusion Matrices -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;">
+            {% for name, m in metrics.items() %}
+            <div class="glass animate-fade" style="padding:35px;">
+                <h4 style="font-weight:800;margin-bottom:25px;color:var(--text-main);">Confusion Matrix: {{ name }}</h4>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                    <div style="text-align:center;padding:20px;background:#f1f5f9;border-radius:15px;">
+                        <p style="font-size:0.75rem;color:var(--text-dim);font-weight:700;margin-bottom:5px;">True Neg (0, 0)</p>
+                        <h3 style="font-weight:800;color:var(--primary);">{{ m.cm[0][0] }}</h3>
+                    </div>
+                    <div style="text-align:center;padding:20px;background:#fee2e2;border-radius:15px;">
+                        <p style="font-size:0.75rem;color:var(--text-dim);font-weight:700;margin-bottom:5px;">False Pos (0, 1)</p>
+                        <h3 style="font-weight:800;color:var(--danger);">{{ m.cm[0][1] }}</h3>
+                    </div>
+                    <div style="text-align:center;padding:20px;background:#fee2e2;border-radius:15px;">
+                        <p style="font-size:0.75rem;color:var(--text-dim);font-weight:700;margin-bottom:5px;">False Neg (1, 0)</p>
+                        <h3 style="font-weight:800;color:var(--danger);">{{ m.cm[1][0] }}</h3>
+                    </div>
+                    <div style="text-align:center;padding:20px;background:#dcfce7;border-radius:15px;">
+                        <p style="font-size:0.75rem;color:var(--text-dim);font-weight:700;margin-bottom:5px;">True Pos (1, 1)</p>
+                        <h3 style="font-weight:800;color:var(--success);">{{ m.cm[1][1] }}</h3>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+
+<script>
+    const ctx = document.getElementById('metricsChart').getContext('2d');
+    const metricsRaw = JSON.parse('{{ (metrics | default({}))|tojson|safe }}');
+    const datasets = [];
+    const colors = ['#8A904C', '#BDC8E0', '#E2BAE6', '#D35D2A'];
+    
+    Object.entries(metricsRaw).forEach(([name, m], idx) => {
+        if (m.accuracy) {
+            datasets.push({
+                label: name,
+                data: [m.accuracy, m.precision, m.recall, m.f1],
+                backgroundColor: colors[datasets.length % colors.length],
+                borderColor: 'rgba(255, 255, 255, 0.9)',
+                borderWidth: 2,
+                borderRadius: 8,
+                hoverBackgroundColor: colors[(datasets.length + 1) % colors.length]
+            });
+        }
+    });
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Accuracy', 'F1 Score', 'Precision', 'Recall'],
+            datasets: datasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, max: 100, grid: { color: '#f1f5f9' }, ticks: { font: { weight: 700 } } },
+                x: { grid: { display: false }, ticks: { font: { weight: 700 } } }
+            },
+            plugins: {
+                legend: { position: 'top', labels: { font: { weight: 700, size: 13 } } }
+            }
+        }
+    });
+</script>
+</body>
+</html>

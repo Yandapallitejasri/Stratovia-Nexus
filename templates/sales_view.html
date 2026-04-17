@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales View | Stratovia Nexus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2 style="font-size:1.8rem;margin-bottom:40px;letter-spacing:-1px;color:white;">Stratovia <span style="color:var(--accent);">Nexus</span></h2>
+        <nav style="display:flex;flex-direction:column;gap:5px;">
+            {% if session.get('is_admin') %}
+            <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a>
+            <a href="/upload" class="nav-item">📁 Upload Dataset</a>
+            <a href="/view_data" class="nav-item">👁️ View Dataset</a>
+            <a href="/train" class="nav-item">⚙️ Model Selection</a>
+            <a href="/costs" class="nav-item">💰 Cost Matrix</a>
+            <a href="/user_management" class="nav-item">👥 User Management</a>
+            <a href="/sales_view" class="nav-item active">📈 Sales View</a>
+            <a href="/performance" class="nav-item">📉 Performance</a>
+            {% else %}
+            <a href="/dashboard" class="nav-item">📊 Dashboard</a>
+            <a href="/worker_tasks" class="nav-item">📋 Tasks</a>
+            <a href="/costs" class="nav-item">💰 Cost Matrix</a>
+            <a href="/inventory" class="nav-item">📦 Inventory</a>
+            {% endif %}
+        </nav>
+        <a href="/logout"
+            style="background:#ef4444;color:white;font-weight:800;border-radius:12px;text-align:center;box-shadow:0 8px 15px rgba(239, 68, 68, 0.3); padding:15px; border:none; display:block; text-decoration:none;">
+            🔒 Logout Securely
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <header style="margin-bottom:40px;">
+            <h1 style="font-weight:800;font-size:2.2rem;letter-spacing:-1px;">Monthly Sales Perspective</h1>
+            <p style="color:var(--text-dim);font-weight:500;">Analysis of growth and decline in sales volume</p>
+        </header>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:35px;">
+            <div class="glass animate-fade" style="padding:25px;text-align:center;border-top:4px solid var(--success);">
+                <p style="font-size:0.8rem;color:var(--text-dim);font-weight:800;letter-spacing:1px;">ANNUAL GROWTH RATE</p>
+                <h2 style="color:var(--success);font-size:2.2rem;font-weight:900;">+16.8%</h2>
+                <p style="font-size:0.8rem;color:var(--text-dim);margin-top:5px;">Compared to previous fiscal year</p>
+            </div>
+            <div class="glass animate-fade" style="padding:25px;text-align:center;border-top:4px solid var(--primary);animation-delay:0.1s;">
+                <p style="font-size:0.8rem;color:var(--text-dim);font-weight:800;letter-spacing:1px;">PEAK VELOCITY</p>
+                <h2 style="color:var(--primary);font-size:2.2rem;font-weight:900;">2,100 units</h2>
+                <p style="font-size:0.8rem;color:var(--text-dim);margin-top:5px;">Recorded in December 2024</p>
+            </div>
+        </div>
+
+        <div class="glass animate-fade" style="padding:40px;animation-delay:0.2s;margin-bottom:35px;border-top:4px solid var(--accent);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;flex-wrap:wrap;gap:20px;">
+                <div>
+                    <h3 style="font-weight:800;font-size:1.4rem;">📊 Historical Sales Growth</h3>
+                    <p style="color:var(--text-dim);font-size:0.9rem;" id="chartDescription">Macro view of annual growth over the last decade</p>
+                </div>
+                <div style="display:flex;gap:15px;align-items:flex-end;">
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                        <label style="font-size:0.8rem;color:var(--text-dim);font-weight:600;">Select View</label>
+                        <select id="yearSelect" onchange="loadSalesChart()" style="padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(0,0,0,0.2);color:white;outline:none;cursor:pointer;">
+                            <option value="all">Last 10 Years Overview</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div style="height:450px;">
+                <canvas id="mainSalesChart"></canvas>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    let mainChartInstance = null;
+    let tenYearDataCached = null;
+
+    async function loadSalesChart() {
+        try {
+            const select = document.getElementById('yearSelect');
+            const selectedValue = select.value;
+
+            if (selectedValue === 'all') {
+                document.getElementById('chartDescription').textContent = "Macro view of annual growth over the last decade";
+                
+                let labels, values;
+                if (!tenYearDataCached) {
+                    const res = await fetch('/api/sales_10_years');
+                    tenYearDataCached = await res.json();
+                    
+                    // Populate select dropdown with years if this is the first load
+                    [...tenYearDataCached.labels].reverse().forEach(year => {
+                        const opt = document.createElement('option');
+                        opt.value = year;
+                        opt.textContent = `Year ${year}`;
+                        select.appendChild(opt);
+                    });
+                }
+
+                labels = tenYearDataCached.labels;
+                values = tenYearDataCached.values;
+                
+                renderChart(labels, values, 'Annual Units Sold', '#10b981', 'line', 'rgba(16, 185, 129, 0.08)');
+            } else {
+                document.getElementById('chartDescription').textContent = `Displaying all 12 months of sales for the year ${selectedValue}`;
+                
+                const res = await fetch(`/api/sales_yearly_months?date=${selectedValue}-01-01`);
+                const data = await res.json();
+                
+                renderChart(data.labels, data.values, `Monthly Sales (${selectedValue})`, '#4f46e5', 'line', 'rgba(79, 70, 229, 0.08)');
+            }
+        } catch (e) {
+            console.error("Chart Load Failed", e);
+        }
+    }
+
+    function renderChart(labels, values, datasetLabel, color, chartType, bgColor) {
+        if (mainChartInstance) mainChartInstance.destroy();
+        const ctx = document.getElementById('mainSalesChart').getContext('2d');
+        
+        let dataset = {
+            label: datasetLabel,
+            data: values
+        };
+
+        if (chartType === 'line') {
+            dataset.borderColor = color;
+            dataset.backgroundColor = bgColor;
+            dataset.tension = 0.45;
+            dataset.fill = true;
+            dataset.borderWidth = 4;
+            dataset.pointRadius = 6;
+            dataset.pointBackgroundColor = color;
+            dataset.pointBorderColor = '#fff';
+            dataset.pointBorderWidth = 2;
+            dataset.pointHoverRadius = 8;
+        } else {
+            dataset.backgroundColor = color;
+            dataset.hoverBackgroundColor = color;
+            dataset.borderRadius = 6;
+            dataset.borderWidth = 0;
+        }
+
+        mainChartInstance = new Chart(ctx, {
+            type: chartType,
+            data: {
+                labels: labels,
+                datasets: [dataset]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#1e293b',
+                        padding: 12,
+                        titleFont: { size: 14, weight: 'bold' },
+                        bodyFont: { size: 13 },
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) { return context.parsed.y + ' units'; }
+                        }
+                    }
+                },
+                scales: {
+                    y: { 
+                        beginAtZero: false, 
+                        grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+                        ticks: { color: '#94a3b8', font: { weight: '600' } }
+                    },
+                    x: { 
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8', font: { weight: '600' } }
+                    }
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadSalesChart();
+    });
+</script>
+</body>
+</html>

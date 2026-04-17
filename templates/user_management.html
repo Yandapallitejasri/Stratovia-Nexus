@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | Stratovia Nexus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2 style="font-size:1.8rem;margin-bottom:40px;letter-spacing:-1px;color:white;">Stratovia <span style="color:var(--accent);">Nexus</span></h2>
+        <nav style="display:flex;flex-direction:column;gap:5px;">
+            {% if session.get('is_admin') %}
+            <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a>
+            <a href="/upload" class="nav-item">📁 Upload Dataset</a>
+            <a href="/view_data" class="nav-item">👁️ View Dataset</a>
+            <a href="/train" class="nav-item">⚙️ Model Selection</a>
+            <a href="/costs" class="nav-item">💰 Cost Matrix</a>
+            <a href="/user_management" class="nav-item active">👥 User Management</a>
+            <a href="/sales_view" class="nav-item">📈 Sales View</a>
+            <a href="/performance" class="nav-item">📉 Performance</a>
+            {% else %}
+            <a href="/dashboard" class="nav-item">📊 Dashboard</a>
+            <a href="/worker_tasks" class="nav-item">📋 Tasks</a>
+            <a href="/costs" class="nav-item">💰 Cost Matrix</a>
+                {% endif %}
+        </nav>
+        <a href="/logout"
+            style="background:#ef4444;color:white;font-weight:800;border-radius:12px;text-align:center;box-shadow:0 8px 15px rgba(239, 68, 68, 0.3); padding:15px; border:none; display:block; text-decoration:none;">
+            🔒 Logout Securely
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <header style="margin-bottom:40px;">
+            <h1 style="font-weight:800;font-size:2.2rem;letter-spacing:-1px;">User Management</h1>
+            <p style="color:var(--text-dim);font-weight:500;">Assign tasks and review notifications</p>
+        </header>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;">
+            <div class="glass animate-fade" style="padding:30px;">
+                <h3 style="margin-bottom:20px;">📝 Assign Task</h3>
+                <div class="form-group">
+                    <label>Select Worker</label>
+                    <select id="worker-select" class="form-input">
+                        <!-- Populated via API -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Task Description</label>
+                    <textarea id="task-desc" class="form-input" rows="4" placeholder="Enter task assignment..."></textarea>
+                </div>
+                <button onclick="assignTask()" id="btn-assign" class="btn btn-primary" style="width:100%;">Assign Task</button>
+            </div>
+
+            <div class="glass animate-fade" style="padding:30px;animation-delay:0.1s;">
+                <h3 style="margin-bottom:20px;">📩 Inventory Low Messages</h3>
+                <div style="max-height:300px;overflow-y:auto;">
+                    <table class="data-table">
+                        <thead><tr><th>Worker</th><th>Message</th></tr></thead>
+                        <tbody id="messages-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass animate-fade" style="padding:30px;margin-top:25px;animation-delay:0.2s;">
+            <h3 style="margin-bottom:20px;">✅ Task Notifications</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Worker</th>
+                        <th>Task</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tasks-table"></tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script>
+    async function loadData() {
+        try {
+            // Load Workers
+            let res = await fetch('/api/admin/workers');
+            let data = await res.json();
+            const workerSelect = document.getElementById('worker-select');
+            data.forEach(w => {
+                workerSelect.innerHTML += `<option value="${w.email}">${w.name} (${w.email})</option>`;
+            });
+
+            // Load Messages
+            res = await fetch('/api/messages');
+            data = await res.json();
+            const msgTable = document.getElementById('messages-table');
+            data.forEach(m => {
+                msgTable.innerHTML += `<tr><td>${m.worker_email}</td><td>${m.message}</td></tr>`;
+            });
+
+            // Load Tasks
+            res = await fetch('/api/tasks');
+            data = await res.json();
+            const taskTable = document.getElementById('tasks-table');
+            data.forEach(t => {
+                const badge = t.status === 'Completed' ? 'badge-success' : 'badge-warning';
+                taskTable.innerHTML += `<tr>
+                    <td>${t.worker_email}</td>
+                    <td>${t.task_desc}</td>
+                    <td><span class="badge ${badge}">${t.status}</span></td>
+                </tr>`;
+            });
+        } catch(e) {}
+    }
+
+    async function assignTask() {
+        const worker_email = document.getElementById('worker-select').value;
+        const task_desc = document.getElementById('task-desc').value;
+        const btn = document.getElementById('btn-assign');
+        
+        if (!worker_email || !task_desc) { alert("Fill all fields"); return; }
+        
+        btn.innerText = "Assigning...";
+        try {
+            const res = await fetch('/api/assign_task', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({worker_email, task_desc})
+            });
+            const data = await res.json();
+            if(data.success) {
+                alert("Task assigned successfully");
+                window.location.reload();
+            } else {
+                alert("Error: " + data.message);
+            }
+        } catch(e) {
+            alert("Connection error");
+        }
+        btn.innerText = "Assign Task";
+    }
+
+    loadData();
+</script>
+</body>
+</html>

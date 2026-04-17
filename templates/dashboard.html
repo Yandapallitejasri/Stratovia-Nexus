@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratovia Nexus | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #f1f5f9;
+        }
+
+        .glass {
+            background: white !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+            border: 1px solid rgba(0, 0, 0, 0.02) !important;
+            transition: all 0.3s ease;
+        }
+
+        .glass:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .main-content {
+            padding: 40px 60px;
+            max-width: 1600px;
+            margin-left: 280px;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, #4f46e5 0%, #a855f7 100%);
+            color: white;
+            border-radius: 10px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h2 style="font-size:1.8rem;margin-bottom:40px;letter-spacing:-1px;color:white;">Stratovia <span
+                    style="color:var(--accent);">Nexus</span></h2>
+            <nav style="display:flex;flex-direction:column;gap:5px;">
+                {% if session.get('is_admin') %}
+                <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a>
+                <a href="/upload" class="nav-item {% if request.path == '/upload' %}active{% endif %}">📁 Upload Dataset</a>
+                <a href="/view_data" class="nav-item {% if request.path == '/view_data' %}active{% endif %}">👁️ View Dataset</a>
+                <a href="/train" class="nav-item {% if request.path == '/train' %}active{% endif %}">⚙️ Model Selection</a>
+                <a href="/costs" class="nav-item {% if request.path == '/costs' %}active{% endif %}">💰 Cost Matrix</a>
+                <a href="/user_management" class="nav-item {% if request.path == '/user_management' %}active{% endif %}">👥 User Management</a>
+                <a href="/sales_view" class="nav-item {% if request.path == '/sales_view' %}active{% endif %}">📈 Sales View</a>
+                <a href="/performance" class="nav-item {% if request.path == '/performance' %}active{% endif %}">📉 Performance</a>
+                {% else %}
+                <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a>
+                <a href="/worker_tasks" class="nav-item {% if request.path == '/worker_tasks' %}active{% endif %}">📋 Tasks</a>
+                <a href="/costs" class="nav-item {% if request.path == '/costs' %}active{% endif %}">💰 Cost Matrix</a>
+                <a href="/inventory" class="nav-item {% if request.path == '/inventory' %}active{% endif %}">📦 Inventory</a>
+                {% endif %}
+            </nav>
+            <a href="/logout"
+                style="background:#ef4444;color:white;font-weight:800;border-radius:12px;text-align:center;box-shadow:0 8px 15px rgba(239, 68, 68, 0.3); padding:15px; border:none; display:block; text-decoration:none; margin-top:20px;">
+                🔒 Logout Securely
+            </a>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom:40px;display:flex;justify-content:space-between;align-items:flex-start;">
+                <div style="display:flex;flex-direction:column;align-items:flex-start;">
+                    <h1 style="font-weight:900;font-size:2.8rem;letter-spacing:-1px;color:#1e293b;margin-bottom:5px;">
+                        Project Overview Dashboard</h1>
+                    <p style="color:var(--text-dim);font-weight:600;font-size:1.1rem;margin:0;">
+                        Active Data Pipeline: <span id="active-file"
+                            style="color:var(--primary);font-weight:800;background:#f8fafc;padding:3px 10px;border-radius:8px;">Loading...</span>
+                        <span style="margin:0 10px;color:#cbd5e1;">|</span> <span id="row-count"
+                            style="font-weight:800;color:#0f172a;">--</span> rows processed
+                    </p>
+                </div>
+                <a href="/logout" class="btn"
+                    style="background:#ef4444;color:white;padding:12px 25px;border-radius:10px;font-weight:800;text-decoration:none;box-shadow:0 10px 20px -5px rgba(239, 68, 68, 0.4);">🚪
+                    Logout System</a>
+            </header>
+
+            <!-- Stats Grid -->
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-bottom:35px;">
+                <div class="glass animate-fade" style="padding:30px;animation-delay:0.1s;">
+                    <p style="color:var(--text-dim);font-size:0.9rem;font-weight:600;margin-bottom:10px;">🎯 Engine
+                        Precision Score</p>
+                    <h2 style="font-size:2.5rem;font-weight:800;color:var(--primary);">{{ stats.accuracy }}%</h2>
+                    <p style="color:var(--text-dim);margin-top:10px;font-size:0.8rem;font-weight:500;">Model: {{
+                        stats.best_model }}</p>
+                </div>
+
+                <div class="glass animate-fade" style="padding:30px;animation-delay:0.2s;">
+                    <p style="color:var(--text-dim);font-size:0.9rem;font-weight:600;margin-bottom:10px;">📦 Total Received Stock</p>
+                    <h2 style="font-size:2.5rem;font-weight:800;color:#6366f1;">{{ stats.total_received }}</h2>
+                    <p style="color:var(--text-dim);margin-top:10px;font-size:0.8rem;font-weight:500;">Combined Inventory</p>
+                </div>
+
+                {% if stats.is_admin %}
+                <div class="glass animate-fade"
+                    style="padding:30px;animation-delay:0.3s;border-left:4px solid var(--secondary-accent);">
+                    <p style="color:var(--text-dim);font-size:0.6rem;font-weight:600;margin-bottom:10px;">🛡️ Active
+                        System Sessions</p>
+                    <h2 style="font-size:2.5rem;font-weight:800;color:var(--secondary-accent);" id="session-counter">...
+                    </h2>
+                    <p style="color:var(--text-dim);margin-top:10px;font-size:0.8rem;font-weight:500;">Administrative
+                        Access Only</p>
+                </div>
+                {% else %}
+                <div class="glass animate-fade" style="padding:30px;animation-delay:0.3s;">
+                    <p style="color:var(--text-dim);font-size:0.9rem;font-weight:600;margin-bottom:10px;">📊 Tracked
+                        Product SKUs</p>
+                    <h2 style="font-size:2.5rem;font-weight:800;">{{ stats.active_skus }}</h2>
+                    <p style="color:var(--success);margin-top:10px;font-size:0.8rem;font-weight:600;">Full catalog
+                        coverage</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Analytical Drill-down -->
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:25px;margin-bottom:35px;">
+                <div class="glass animate-fade" style="padding:30px;border-left:5px solid var(--success); text-align: center;">
+                    <p style="color:var(--text-dim);font-weight:600;font-size:1.1rem;">🟢 Fast-Moving Catalog</p>
+                    <h3 style="font-size:3.5rem;font-weight:900;margin:20px 0;color:var(--success);">{{ stats.high_count }}</h3>
+                    <p style="color:var(--text-dim);font-size:0.9rem;font-weight:500;">Remaining Stock > 100 Units</p>
+                </div>
+
+                <div class="glass animate-fade" style="padding:30px;border-left:5px solid var(--danger);animation-delay:0.1s; text-align: center;">
+                    <p style="color:var(--text-dim);font-weight:600;font-size:1.1rem;">🔴 Optimization Opportunities</p>
+                    <h3 style="font-size:3.5rem;font-weight:900;margin:20px 0;color:var(--danger);">{{ stats.low_count }}</h3>
+                    <p style="color:var(--text-dim);font-size:0.9rem;font-weight:500;">Remaining Stock < 100 Units</p>
+                </div>
+            </div>
+
+            <!-- Quick Access -->
+            <div class="glass animate-fade" style="padding:35px;">
+                <h3 style="font-weight:800;margin-bottom:25px;">⚡ Core Operations</h3>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+                    <a href="/upload" class="glass"
+                        style="padding:25px;text-align:center;text-decoration:none;transition:0.3s;border-radius:20px;">
+                        <div style="font-size:2.2rem;margin-bottom:12px;">📁</div>
+                        <p style="font-weight:700;font-size:0.9rem;color:var(--text-main);">Update Data</p>
+                    </a>
+                    <a href="/train" class="glass"
+                        style="padding:25px;text-align:center;text-decoration:none;transition:0.3s;border-radius:20px;">
+                        <div style="font-size:2.2rem;margin-bottom:12px;">⚙️</div>
+                        <p style="font-weight:700;font-size:0.9rem;color:var(--text-main);">Train Engine</p>
+                    </a>
+                    <a href="/performance" class="glass"
+                        style="padding:25px;text-align:center;text-decoration:none;transition:0.3s;border-radius:20px;">
+                        <div style="font-size:2.2rem;margin-bottom:12px;">📈</div>
+                        <p style="font-weight:700;font-size:0.9rem;color:var(--text-main);">Analytics</p>
+                    </a>
+                    <a href="/costs" class="glass"
+                        style="padding:25px;text-align:center;text-decoration:none;transition:0.3s;border-radius:20px;">
+                        <div style="font-size:2.2rem;margin-bottom:12px;">💰</div>
+                        <p style="font-weight:700;font-size:0.9rem;color:var(--text-main);">Cost Analysis</p>
+                    </a>
+                </div>
+            </div>
+
+            {% if stats.is_admin %}
+            <div class="glass animate-fade" style="padding:35px;margin-bottom:35px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;">
+                    <h3 style="font-weight:500;">🛡️ System Audit & Modifications</h3>
+                    <div style="display:flex;align-items:center;gap:15px;">
+                        <label style="font-weight:300;color:var(--text-dim);">Filter Date:</label>
+                        <input type="date" id="audit-date" class="form-input" style="padding:8px 15px;width:auto;"
+                            onchange="loadAuditLogs()">
+                    </div>
+                </div>
+                <div
+                    style="max-height:400px; overflow-y:auto; border-radius:15px; border:1px solid #e2e8f0; background:white;">
+                    <table class="data-table" style="width:100%; border-collapse: separate; border-spacing: 0;">
+                        <thead style="background:#BDC8E0; position: sticky; top: 0; z-index: 10;">
+
+                            <tr>
+                                <th style="color:#1e293b;font-weight:800;">Timestamp</th>
+                                <th style="color:#1e293b;font-weight:800;">User (Email)</th>
+                                <th style="color:#1e293b;font-weight:800;">Action Type</th>
+                                <th style="color:#1e293b;font-weight:800;">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-logs-table">
+                            <tr>
+                                <td colspan="4" style="text-align:center;">Loading logs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+
+    <script>
+        const statsIsAdmin = JSON.parse('{{ (stats.is_admin | default(false))|tojson|safe }}');
+
+        async function loadAuditLogs() {
+            if (!statsIsAdmin) return;
+            const dateVal = document.getElementById('audit-date').value;
+            let url = '/api/admin/logs';
+            if (dateVal) url += '?date=' + dateVal;
+
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Unauthorized");
+                const data = await res.json();
+
+                const tbody = document.getElementById('audit-logs-table');
+                tbody.innerHTML = '';
+
+                let allLogs = [];
+                if (data.modifications) allLogs.push(...data.modifications);
+                if (data.logins) allLogs.push(...data.logins);
+
+                // Filter strictly to show only Cost updates and Login actions
+                allLogs = allLogs.filter(log => log.action === 'Login' || log.action === 'Price Update');
+
+                // Requirements:
+                // 1. Filter out Admin logins
+                // 2. Aggregate worker logins with count indicator
+                const adminEmails = ['admin@stratovia.com', 'admin@nexus.com'];
+                const loginCounts = {};
+                const workerLogins = [];
+                const otherActions = [];
+
+                allLogs.forEach(log => {
+                    if (log.action === 'Login') {
+                        if (adminEmails.includes(log.email)) return;
+                        if (!loginCounts[log.email]) {
+                            loginCounts[log.email] = 0;
+                            workerLogins.push(log); // Store first encounter (latest since sorted)
+                        }
+                        loginCounts[log.email]++;
+                    } else {
+                        otherActions.push(log);
+                    }
+                });
+
+                const displayedLogs = [...workerLogins, ...otherActions];
+                displayedLogs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                if (displayedLogs.length > 0) {
+                    displayedLogs.forEach(log => {
+                        const tr = document.createElement('tr');
+                        const badgeClass = log.action === 'Login' ? 'background:#8A904C;color:white;' : 'background:#E2BAE6;color:#1e293b;';
+
+                        let displayEmail = log.email;
+                        if (log.action === 'Login' && loginCounts[log.email] > 1) {
+                            displayEmail += ` (${loginCounts[log.email]})`;
+                        }
+
+                        tr.style.borderBottom = '1px solid #f1f5f9';
+                        tr.innerHTML = `
+                        <td style="color:var(--text-dim);font-size:0.85rem;padding:12px 15px;">${log.timestamp}</td>
+                        <td style="font-weight:700;color:#0f172a;padding:12px 15px;">${displayEmail}</td>
+                        <td style="padding:12px 15px;"><span class="badge" style="${badgeClass}font-weight:800;letter-spacing:0.5px;padding:4px 10px;font-size:0.75rem;">${log.action}</span></td>
+                        <td style="color:var(--text-main);font-weight:500;padding:12px 15px;font-size:0.9rem;">${log.description}</td>
+                    `;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:30px;">No activity logged for this date.</td></tr>';
+                }
+
+
+                const sc = document.getElementById('session-counter');
+                if (sc) sc.innerText = data.login_count + ' Logins Today';
+            } catch (e) { }
+        }
+
+        async function initDashboard() {
+            try {
+                const res = await fetch('/get_preview');
+                const data = await res.json();
+                document.getElementById('active-file').innerText = data.filename;
+                document.getElementById('row-count').innerText = data.rows;
+            } catch (e) { }
+
+            if (statsIsAdmin) {
+                document.getElementById('audit-date').valueAsDate = new Date();
+                loadAuditLogs();
+            }
+        }
+        initDashboard();
+    </script>
+</body>
+
+</html>

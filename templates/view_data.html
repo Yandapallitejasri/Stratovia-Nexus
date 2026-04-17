@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | View Dataset</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+    <aside class="sidebar">
+        <h2 style="font-size:1.8rem;margin-bottom:40px;letter-spacing:-1px;color:white;">Stratovia <span style="color:var(--accent);">Nexus</span></h2>
+        <nav style="display:flex;flex-direction:column;gap:5px;">
+                {% if session.get('is_admin') %}
+                <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a>
+                <a href="/upload" class="nav-item">📁 Upload Dataset</a>
+                <a href="/view_data" class="nav-item active">👁️ View Dataset</a>
+                <a href="/train" class="nav-item">⚙️ Model Selection</a>
+                <a href="/costs" class="nav-item">💰 Cost Matrix</a>
+                <a href="/user_management" class="nav-item">👥 User Management</a>
+                <a href="/sales_view" class="nav-item">📈 Sales View</a>
+                <a href="/performance" class="nav-item">📉 Performance</a>
+                {% else %}
+                <a href="/dashboard" class="nav-item">📊 Dashboard</a>
+                <a href="/worker_tasks" class="nav-item">📋 Tasks</a>
+                <a href="/costs" class="nav-item">💰 Cost Matrix</a>
+                <a href="/inventory" class="nav-item">📦 Inventory</a>
+                {% endif %}
+        </nav>
+        <a href="/logout"
+            style="background:#ef4444;color:white;font-weight:800;border-radius:12px;text-align:center;box-shadow:0 8px 15px rgba(239, 68, 68, 0.3); padding:15px; border:none; display:block; text-decoration:none; margin-top:20px;">
+            🔒 Logout Securely
+        </a>
+    </aside>
+
+        <main class="main-content">
+            <header style="display: flex; align-items: center; gap: 30px; margin-bottom: 30px;">
+                <div>
+                    <h1 style="margin: 0;">Uploaded Dataset Details</h1>
+                    <p style="color: var(--text-dim); margin-top: 5px;">
+                        Active Source: <span id="active-file" style="color: var(--accent); font-weight: bold;">Loading...</span> 
+                        (Synced: <span id="active-time">--:--</span>)
+                    </p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <a href="/train" class="btn btn-primary" style="background: linear-gradient(135deg, var(--success) 0%, var(--primary) 100%); box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4); padding: 10px 25px; border: none; font-size: 0.9rem;">
+                        Train & Test Dataset 🚀
+                    </a>
+                </div>
+            </header>
+
+            <div class="glass animate-fade" style="padding: 0; overflow: hidden; border-radius: 20px; margin-bottom: 20px;">
+                <div style="overflow: auto; max-height: 70vh; width: 100%; border-radius: 0;">
+                    <table id="data-table" style="width: 100%; min-width: 1000px; border-collapse: collapse; font-size: 0.85rem; border-radius: 0;">
+                        <thead id="table-head" style="position: sticky; top: 0; background: #f8fafc; z-index: 10;"></thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <p id="row-count" style="margin-top: 15px; color: var(--text-dim); font-size: 0.8rem;"></p>
+        </main>
+    </div>
+
+    <script>
+        async function loadData() {
+            try {
+                const res = await fetch('/get_preview?limit=-1');
+                if (!res.ok) {
+                    throw new Error("HTTP error " + res.status);
+                }
+                const data = await res.json();
+                
+                if (data.error) {
+                    document.getElementById('active-file').innerText = "No Data Found";
+                    document.getElementById('table-body').innerHTML = `<tr><td colspan="100" style="text-align:center; padding:50px; color:var(--text-dim);">No active dataset found in repository. Please upload a CSV first.</td></tr>`;
+                    return;
+                }
+                
+                const head = document.getElementById('table-head');
+                const body = document.getElementById('table-body');
+                
+                let headHtml = '<tr style="text-align: left; border-bottom: 1px solid var(--glass-border);">';
+                data.columns.forEach(col => headHtml += `<th style="padding: 15px;">${col}</th>`);
+                headHtml += '</tr>';
+                head.innerHTML = headHtml;
+
+                let bodyHtml = '';
+                data.data.forEach(row => {
+                    bodyHtml += '<tr style="border-bottom: 1px solid rgba(255,255,255,0.02);">';
+                    data.columns.forEach(col => bodyHtml += `<td style="padding: 12px; color: var(--text-dim);">${row[col] || ''}</td>`);
+                    bodyHtml += '</tr>';
+                });
+                body.innerHTML = bodyHtml;
+                document.getElementById('active-file').innerText = data.filename;
+                document.getElementById('active-time').innerText = data.load_time;
+                document.getElementById('row-count').innerText = `Full dataset loaded from '${data.filename}'. Total rows: ${data.total_rows}. AI models optimized for entire collection.`;
+            } catch (error) {
+                console.error("Error loading data:", error);
+                document.getElementById('active-file').innerText = "Load Error";
+                document.getElementById('table-body').innerHTML = `<tr><td colspan="100" style="text-align:center; padding:50px; color:#f87171;">Error loading dataset preview: ${error.message}</td></tr>`;
+            }
+        }
+
+        loadData();
+    </script>
+</body>
+</html>

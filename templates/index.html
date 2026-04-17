@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratovia Nexus | Advanced Strategy Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: float 10s infinite alternate;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: #BDCBE0;
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: #E2BAE6;
+            bottom: 100px;
+            right: -150px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(30px, 50px);
+            }
+        }
+
+        .premium-nav {
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .hero-title {
+            font-size: 5.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -3px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #ffffff 0%, #BDCBE0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-glow {
+            position: relative;
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            filter: blur(15px);
+            opacity: 0.7;
+            z-index: -1;
+            transition: 0.3s;
+        }
+
+        .btn-glow:hover::before {
+            opacity: 1;
+            filter: blur(20px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav class="premium-nav">
+        <div style="font-size:2rem;font-weight:900;letter-spacing:-1px;">
+            Stratovia <span
+                style="background: linear-gradient(to right, #BDCBE0, #E2BAE6);-webkit-background-clip: text;background-clip: text;-webkit-text-fill-color: transparent;">Nexus</span>
+        </div>
+        <div style="display:flex;gap:15px;align-items:center;">
+            <a href="/register" class="btn btn-primary btn-glow"
+                style="background:linear-gradient(135deg, #E2BAE6, #BDCBE0);color:#0f172a;padding:12px 30px;border-radius:30px;font-weight:800;border:none;">Register</a>
+        </div>
+    </nav>
+
+    <main style="padding:150px 5%;position:relative;">
+        <div
+            style="display:flex;align-items:center;justify-content:center;gap:50px;max-width:1400px;margin:0 auto;text-align:center;">
+            <div class="animate-fade" style="flex:1; display:flex; flex-direction:column; align-items:center;">
+                <div
+                    style="display:inline-flex;padding:10px 25px;background:rgba(226, 186, 230, 0.1);border:1px solid rgba(226, 186, 230, 0.3);color:#E2BAE6;border-radius:9999px;font-weight:700;font-size:0.9rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:40px;">
+                    ✨ Next-Gen Strategy Framework Active
+                </div>
+
+                <h1 class="hero-title">
+                    Predicting The Future Of <br>Enterprise Performance.
+                </h1>
+
+                <p
+                    style="font-size:1.15rem;color:#94a3b8;max-width:850px;margin:0 auto 50px;line-height:1.7;font-weight:400;">
+                    An AI and Machine Learning (ML) Project Strategy Predictor in sales and business is an advanced
+                    analytical system that uses historical data, real-time market signals, and predictive algorithms to
+                    forecast the potential success, risks, and ROI of a proposed business project or sales initiative
+                    before it is launched. Unlike traditional forecasting, it provides data-driven "what-if" scenarios,
+                    allowing leaders to optimize their strategies rather than simply guessing outcomes.
+                </p>
+
+                <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;align-items:center;">
+                    <a href="/login" class="btn btn-primary btn-glow"
+                        style="background:linear-gradient(135deg, #E2BAE6, #BDCBE0);color:#0f172a;padding:18px 45px;font-size:1.1rem;border-radius:40px;border:none;font-weight:800;box-shadow: 0 10px 30px -5px rgba(226, 186, 230, 0.4); text-decoration:none;">
+                        Worker Login
+                    </a>
+                    <a href="/login" class="btn"
+                        style="background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.2);padding:18px 45px;font-size:1.1rem;border-radius:40px;font-weight:800;transition:0.3s; text-decoration:none;">
+                        Admin Login
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metric Showcases -->
+        <div style="margin-top:100px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;">
+            <div style="text-align:center;">
+                <h2 style="font-size:3.5rem;font-weight:900;color:white;margin-bottom:5px;">200+</h2>
+                <p style="color:#64748b;font-weight:600;letter-spacing:1px;">DYNAMIC STRATEGIES</p>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,0.1);align-self:stretch;"></div>
+            <div style="text-align:center;">
+                <h2 style="font-size:3.5rem;font-weight:900;color:white;margin-bottom:5px;">98.4%</h2>
+                <p style="color:#64748b;font-weight:600;letter-spacing:1px;">ENSEMBLE ACCURACY</p>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,0.1);align-self:stretch;"></div>
+            <div style="text-align:center;">
+                <h2 style="font-size:3.5rem;font-weight:900;color:white;margin-bottom:5px;">3</h2>
+                <p style="color:#64748b;font-weight:600;letter-spacing:1px;">PREDICTIVE MODELS</p>
+            </div>
+        </div>
+
+        <!-- Capability Matrix -->
+        <div id="features"
+            style="margin-top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:left;">
+            <div class="glass-card animate-fade" style="animation-delay:0.1s;">
+                <div style="font-size:2.5rem;margin-bottom:25px;">🛡️</div>
+                <h3 style="font-weight:800;margin-bottom:12px;font-size:1.4rem;">RBAC Security</h3>
+                <p style="color:#94a3b8;line-height:1.7;">Role-Based Access Control ensures sensitive analytical data
+                    remains protected and fully compliant for admin monitoring.</p>
+            </div>
+            <div class="glass-card animate-fade" style="animation-delay:0.2s;">
+                <div style="font-size:2.5rem;margin-bottom:25px;">🎯</div>
+                <h3 style="font-weight:800;margin-bottom:12px;font-size:1.4rem;">ML Efficacy</h3>
+                <p style="color:#94a3b8;line-height:1.7;">Integrated Scikit-Learn utilizing Random Forest, Decision
+                    Tree, Logistic Regression, and K-Means clustering.</p>
+            </div>
+            <div class="glass-card animate-fade" style="animation-delay:0.3s;">
+                <div style="font-size:2.5rem;margin-bottom:25px;">📈</div>
+                <h3 style="font-weight:800;margin-bottom:12px;font-size:1.4rem;">Transparency</h3>
+                <p style="color:#94a3b8;line-height:1.7;">Complete analytical metrics including individual Accuracy,
+                    Precision, Recall, F1 Scores and Confusion Matrices.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer
+        style="padding:60px 5%;border-top:1px solid rgba(255,255,255,0.05);margin-top:100px;text-align:center;background:#020617;">
+        <p style="color:#475569;font-size:1rem;font-weight:600;">© 2026 Stratovia Nexus Corporation. Intelligence
+            Delivered.</p>
+    </footer>
+</body>
+
+</html>

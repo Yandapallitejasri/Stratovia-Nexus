@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Dataset | Stratovia Nexus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2 style="font-size:1.8rem;margin-bottom:40px;letter-spacing:-1px;color:white;">Stratovia <span style="color:var(--accent);">Nexus</span></h2>
+        <nav style="display:flex;flex-direction:column;gap:5px;">
+                {% if session.get('is_admin') %}
+                <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a>
+                <a href="/upload" class="nav-item {% if request.path == '/upload' %}active{% endif %}">📁 Upload Dataset</a>
+                <a href="/view_data" class="nav-item {% if request.path == '/view_data' %}active{% endif %}">👁️ View Dataset</a>
+                <a href="/train" class="nav-item {% if request.path == '/train' %}active{% endif %}">⚙️ Model Selection</a>
+                <a href="/costs" class="nav-item {% if request.path == '/costs' %}active{% endif %}">💰 Cost Matrix</a>
+                <a href="/user_management" class="nav-item {% if request.path == '/user_management' %}active{% endif %}">👥 User Management</a>
+                <a href="/sales_view" class="nav-item {% if request.path == '/sales_view' %}active{% endif %}">📈 Sales View</a>
+                <a href="/performance" class="nav-item {% if request.path == '/performance' %}active{% endif %}">📉 Performance</a>
+                {% else %}
+                <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">📊 Dashboard</a>
+                <a href="/worker_tasks" class="nav-item {% if request.path == '/worker_tasks' %}active{% endif %}">📋 Tasks</a>
+                <a href="/costs" class="nav-item {% if request.path == '/costs' %}active{% endif %}">💰 Cost Matrix</a>
+                <a href="/inventory" class="nav-item {% if request.path == '/inventory' %}active{% endif %}">📦 Inventory</a>
+                {% endif %}
+        </nav>
+        <a href="/logout"
+            style="background:#ef4444;color:white;font-weight:800;border-radius:12px;text-align:center;box-shadow:0 8px 15px rgba(239, 68, 68, 0.3); padding:15px; border:none; display:block; text-decoration:none; margin-top:20px;">
+            🔒 Logout Securely
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <header style="margin-bottom:40px;">
+            <h1 style="font-weight:800;font-size:2.2rem;letter-spacing:-1px;">Data Ingestion Portal</h1>
+            <p style="color:var(--text-dim);font-weight:500;">Import sales datasets to synchronize intelligence engine</p>
+        </header>
+
+        <div class="glass animate-fade" style="padding:60px;text-align:center;max-width:800px;margin:0 auto;">
+            <div id="drop-zone" style="border:2px dashed #e2e8f0;padding:60px;border-radius:25px;transition:0.3s;cursor:pointer;" onmouseover="this.style.borderColor='var(--primary)';" onmouseout="this.style.borderColor='#e2e8f0';">
+                <div style="font-size:4rem;margin-bottom:20px;">📂</div>
+                <h2 style="font-weight:800;margin-bottom:10px;">Drop CSV Dataset</h2>
+                <p style="color:var(--text-dim);margin-bottom:25px;">Maximum file size: 25MB. System accepts only standardized CSV formats.</p>
+                <input type="file" id="csv-file" style="display:none;" accept=".csv">
+                <button class="btn btn-primary" onclick="document.getElementById('csv-file').click();">Select File from System</button>
+            </div>
+
+            <style>
+                @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+            </style>
+            <div id="upload-status" style="display:none;margin-top:30px;flex-direction:column;align-items:center;">
+                <div style="width:50px;height:50px;border:5px solid #f1f5f9;border-top:5px solid var(--primary);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 15px;"></div>
+                <div id="status-text" style="font-weight:700;color:var(--primary);font-size:1.1rem;">Uploading and processing data...</div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    const fileInput = document.getElementById('csv-file');
+    const statusDiv = document.getElementById('upload-status');
+    const statusBar = document.getElementById('status-bar');
+    const statusText = document.getElementById('status-text');
+    const statusPercent = document.getElementById('status-percent');
+
+    fileInput.onchange = async (e) => {
+        const file = e.target.files[0];
+        if(!file) return;
+
+        statusDiv.style.display = 'flex';
+        document.getElementById('drop-zone').style.display = 'none';
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            const res = await fetch('/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            if(data.success) {
+                statusText.innerText = 'Upload Successful! Redirecting...';
+                alert("Dataset Uploaded Successfully!");
+                setTimeout(() => window.location.href = '/view_data', 1000);
+            }
+        } catch(err) {
+            statusText.innerText = 'Error processing dataset.';
+            statusText.style.color = 'red';
+        }
+    }
+</script>
+</body>
+</html>
